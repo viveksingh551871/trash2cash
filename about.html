@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About Trash2Cash — Mission, Vision & Impact</title>
+  <meta name="description" content="Learn about Trash2Cash's mission to turn waste into wealth through AI technology, sustainable economics, and community-powered change." />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect rx='20' width='100' height='100' fill='%23059669'/><text x='50' y='72' text-anchor='middle' font-size='60'>♻️</text></svg>" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <style>
+    .about-hero {
+      min-height: 60vh;
+      display: flex;
+      align-items: center;
+      padding-top: 100px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .timeline {
+      position: relative;
+      padding-left: 40px;
+    }
+
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 12px;
+      top: 0; bottom: 0;
+      width: 2px;
+      background: linear-gradient(180deg, var(--emerald), var(--cyan), transparent);
+    }
+
+    .timeline-item {
+      position: relative;
+      margin-bottom: 40px;
+    }
+
+    .timeline-dot {
+      position: absolute;
+      left: -34px;
+      top: 4px;
+      width: 12px; height: 12px;
+      border-radius: 50%;
+      background: var(--emerald);
+      border: 2px solid var(--bg-base);
+      box-shadow: 0 0 12px rgba(16,185,129,0.6);
+    }
+
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 24px;
+    }
+
+    .values-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 24px;
+    }
+
+    .about-two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+
+    @media (max-width: 900px) {
+      .about-two-col { grid-template-columns: 1fr; gap: 48px; }
+    }
+  </style>
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="navbar-inner">
+    <a href="index.html" class="navbar-logo">
+      <div class="navbar-logo-icon">♻️</div>
+      Trash<span>2</span>Cash
+    </a>
+    <div class="navbar-links">
+      <a href="index.html">Home</a>
+      <a href="about.html" class="active">About</a>
+      <a href="scanner.html">Scanner</a>
+      <a href="dashboard.html">Dashboard</a>
+      <a href="vendor.html">Vendors</a>
+      <a href="contact.html">Contact</a>
+    </div>
+    <div class="navbar-actions" id="nav-actions">
+      <a href="scanner.html" class="btn btn-primary" style="padding:10px 22px;font-size:0.88rem;">🚀 Start Scanning</a>
+    </div>
+    <button class="hamburger" aria-label="Toggle menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<div class="mobile-menu">
+  <a href="index.html">🏠 Home</a>
+  <a href="about.html">ℹ️ About</a>
+  <a href="scanner.html">📱 Scanner</a>
+  <a href="dashboard.html">📊 Dashboard</a>
+  <a href="vendor.html">🗺️ Vendors</a>
+  <a href="contact.html">✉️ Contact</a>
+</div>
+
+<main>
+
+<!-- HERO -->
+<section class="about-hero">
+  <div style="position:absolute;inset:0;">
+    <div class="hero-orb hero-orb-1" style="opacity:0.2;"></div>
+    <div class="hero-orb hero-orb-2" style="opacity:0.15;"></div>
+    <div class="hero-grid"></div>
+  </div>
+  <div class="container" style="position:relative;z-index:2;">
+    <div style="max-width:800px;" class="reveal">
+      <div class="section-tag">ℹ️ Our Story</div>
+      <h1 class="hero-title" style="font-size:clamp(2.5rem,6vw,5rem);text-align:left;">
+        We Believe <span class="text-gradient">Waste</span><br/>
+        Is Just Misplaced <span class="text-gradient">Value</span>
+      </h1>
+      <p style="font-size:1.15rem;color:var(--text-2);max-width:600px;line-height:1.7;margin-top:20px;">
+        Trash2Cash was born from a simple observation: millions of households throw away recyclable materials worth billions of rupees every year, while informal waste workers scramble for scraps. We built the bridge.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- MISSION + VISION -->
+<section class="section" style="padding-top:60px;">
+  <div class="container">
+    <div class="about-two-col">
+      <div class="glass-card" style="padding:48px;" class="reveal-left">
+        <div style="font-size:3rem;margin-bottom:20px;">🎯</div>
+        <h2 style="font-size:1.8rem;margin-bottom:16px;color:var(--emerald-l);">Our Mission</h2>
+        <p style="color:var(--text-2);line-height:1.8;font-size:1.05rem;">
+          To make recycling economically rewarding for every citizen and family in India — transforming waste from a burden into a reliable income source, while dramatically reducing landfill pollution.
+        </p>
+        <div style="margin-top:28px;padding-top:24px;border-top:1px solid var(--border);">
+          <div style="display:flex;gap:24px;">
+            <div>
+              <div style="font-size:1.6rem;font-weight:900;font-family:'Outfit',sans-serif;color:var(--emerald);">50K+</div>
+              <div style="font-size:0.8rem;color:var(--text-3);">Users Onboarded</div>
+            </div>
+            <div>
+              <div style="font-size:1.6rem;font-weight:900;font-family:'Outfit',sans-serif;color:var(--emerald);">15</div>
+              <div style="font-size:0.8rem;color:var(--text-3);">Cities Covered</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="glass-card" style="padding:48px;" class="reveal-right">
+        <div style="font-size:3rem;margin-bottom:20px;">🔭</div>
+        <h2 style="font-size:1.8rem;margin-bottom:16px;color:#22d3ee;">Our Vision</h2>
+        <p style="color:var(--text-2);line-height:1.8;font-size:1.05rem;">
+          A world where no recyclable material reaches a landfill. Where every household earns from their waste, every vendor thrives digitally, and every city becomes measurably cleaner through data-driven recycling.
+        </p>
+        <div style="margin-top:28px;padding-top:24px;border-top:1px solid var(--border);">
+          <div style="display:flex;gap:24px;">
+            <div>
+              <div style="font-size:1.6rem;font-weight:900;font-family:'Outfit',sans-serif;color:var(--cyan);">2030</div>
+              <div style="font-size:0.8rem;color:var(--text-3);">Zero-Waste Target</div>
+            </div>
+            <div>
+              <div style="font-size:1.6rem;font-weight:900;font-family:'Outfit',sans-serif;color:var(--cyan);">100+</div>
+              <div style="font-size:0.8rem;color:var(--text-3);">Cities by 2027</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VALUES -->
+<section class="section" style="background:linear-gradient(180deg,var(--bg-base) 0%,rgba(16,185,129,0.02) 50%,var(--bg-base) 100%);">
+  <div class="container">
+    <div style="text-align:center;margin-bottom:64px;" class="reveal">
+      <div class="section-tag">💡 Our Values</div>
+      <h2 class="section-title">What We Stand For</h2>
+    </div>
+
+    <div class="values-grid">
+      <div class="glass-card" style="padding:32px;" class="reveal delay-100">
+        <div style="font-size:2.5rem;margin-bottom:16px;">🌍</div>
+        <h3 style="margin-bottom:10px;color:var(--emerald-l);">Planet First</h3>
+        <p style="color:var(--text-2);font-size:0.9rem;line-height:1.7;">Every decision we make is measured by its environmental impact first. Profit is a tool, not the goal.</p>
+      </div>
+      <div class="glass-card" style="padding:32px;" class="reveal delay-200">
+        <div style="font-size:2.5rem;margin-bottom:16px;">🤝</div>
+        <h3 style="margin-bottom:10px;color:#22d3ee;">Community Driven</h3>
+        <p style="color:var(--text-2);font-size:0.9rem;line-height:1.7;">We grow when our users and vendors grow. Shared success is the only kind that lasts.</p>
+      </div>
+      <div class="glass-card" style="padding:32px;" class="reveal delay-300">
+        <div style="font-size:2.5rem;margin-bottom:16px;">⚡</div>
+        <h3 style="margin-bottom:10px;color:#c084fc;">Technology Driven</h3>
+        <p style="color:var(--text-2);font-size:0.9rem;line-height:1.7;">AI, real-time data, and smart logistics — we use cutting-edge tech to solve age-old problems.</p>
+      </div>
+      <div class="glass-card" style="padding:32px;" class="reveal delay-400">
+        <div style="font-size:2.5rem;margin-bottom:16px;">🔬</div>
+        <h3 style="margin-bottom:10px;color:#fbbf24;">Radical Transparency</h3>
+        <p style="color:var(--text-2);font-size:0.9rem;line-height:1.7;">Open pricing, live data, verified vendors. You always know exactly where your money goes.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- JOURNEY TIMELINE -->
+<section class="section">
+  <div class="container">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:start;" class="about-two-col">
+      <div class="reveal-left">
+        <div class="section-tag">📅 Our Journey</div>
+        <h2 class="section-title">Building the<br/><span class="text-gradient">Future of Waste</span></h2>
+        <p class="section-desc" style="margin-bottom:40px;">From a college hackathon idea to a movement serving 50,000+ users across 15 cities.</p>
+      </div>
+      <div class="timeline reveal-right">
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div style="background:rgba(16,185,129,0.06);border:1px solid rgba(16,185,129,0.15);border-radius:12px;padding:20px;">
+            <div style="color:var(--emerald);font-size:0.8rem;font-weight:700;margin-bottom:6px;">2023 — Q1</div>
+            <div style="font-weight:700;margin-bottom:6px;">Idea Born at IIT Hackathon</div>
+            <div style="color:var(--text-2);font-size:0.88rem;">Team of 4 CS students won 1st place with a prototype connecting households to local kabadiwallas via AI scanning.</div>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-dot" style="background:var(--cyan);"></div>
+          <div style="background:rgba(6,182,212,0.06);border:1px solid rgba(6,182,212,0.15);border-radius:12px;padding:20px;">
+            <div style="color:var(--cyan);font-size:0.8rem;font-weight:700;margin-bottom:6px;">2023 — Q3</div>
+            <div style="font-weight:700;margin-bottom:6px;">Seed Funding — ₹2 Crore</div>
+            <div style="color:var(--text-2);font-size:0.88rem;">Backed by GreenTech Ventures & Sustainability Fund. Launched MVP in Delhi with 200 users and 15 vendors.</div>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-dot" style="background:var(--blue);"></div>
+          <div style="background:rgba(59,130,246,0.06);border:1px solid rgba(59,130,246,0.15);border-radius:12px;padding:20px;">
+            <div style="color:#60a5fa;font-size:0.8rem;font-weight:700;margin-bottom:6px;">2024 — Q2</div>
+            <div style="font-weight:700;margin-bottom:6px;">Series A — ₹18 Crore</div>
+            <div style="color:var(--text-2);font-size:0.88rem;">AI model v2.0 launched. Expanded to Mumbai, Bangalore, Chennai. 10,000 users onboarded in 2 months.</div>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-dot" style="background:#f59e0b;box-shadow:0 0 12px rgba(245,158,11,0.6);"></div>
+          <div style="background:rgba(251,191,36,0.06);border:1px solid rgba(251,191,36,0.15);border-radius:12px;padding:20px;">
+            <div style="color:#fbbf24;font-size:0.8rem;font-weight:700;margin-bottom:6px;">2025 — Now</div>
+            <div style="font-weight:700;margin-bottom:6px;">50K+ Users · 15 Cities · Growing ↑</div>
+            <div style="color:var(--text-2);font-size:0.88rem;">Platform 2.0 with vendor dashboards, live tracking, UPI payouts, and environmental impact reporting.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TEAM -->
+<section class="section" style="background:linear-gradient(180deg,var(--bg-base) 0%,rgba(6,182,212,0.02) 50%,var(--bg-base) 100%);">
+  <div class="container">
+    <div style="text-align:center;margin-bottom:64px;" class="reveal">
+      <div class="section-tag">👥 The Team</div>
+      <h2 class="section-title">People Behind<br/><span class="text-gradient">Trash2Cash</span></h2>
+    </div>
+
+    <div class="team-grid">
+      <div class="glass-card" style="padding:28px;text-align:center;" class="reveal delay-100">
+        <div style="width:72px;height:72px;border-radius:50%;margin:0 auto 16px;background:linear-gradient(135deg,var(--emerald),var(--cyan));display:flex;align-items:center;justify-content:center;font-size:2rem;border:3px solid rgba(16,185,129,0.3);">👨‍💻</div>
+        <h3 style="font-size:1.05rem;margin-bottom:4px;">Aarav Singh</h3>
+        <div style="color:var(--emerald);font-size:0.82rem;font-weight:600;margin-bottom:10px;">CEO & Co-Founder</div>
+        <p style="color:var(--text-3);font-size:0.82rem;line-height:1.6;">Ex-Swiggy. IIT Delhi. 7 years in AI/ML for logistics and supply chain optimization.</p>
+      </div>
+      <div class="glass-card" style="padding:28px;text-align:center;" class="reveal delay-200">
+        <div style="width:72px;height:72px;border-radius:50%;margin:0 auto 16px;background:linear-gradient(135deg,var(--blue),var(--cyan));display:flex;align-items:center;justify-content:center;font-size:2rem;border:3px solid rgba(59,130,246,0.3);">👩‍🔬</div>
+        <h3 style="font-size:1.05rem;margin-bottom:4px;">Meera Joshi</h3>
+        <div style="color:var(--cyan);font-size:0.82rem;font-weight:600;margin-bottom:10px;">CTO & Co-Founder</div>
+        <p style="color:var(--text-3);font-size:0.82rem;line-height:1.6;">Google AI Alumni. Built waste detection model achieving 97% accuracy on 500K+ sample dataset.</p>
+      </div>
+      <div class="glass-card" style="padding:28px;text-align:center;" class="reveal delay-300">
+        <div style="width:72px;height:72px;border-radius:50%;margin:0 auto 16px;background:linear-gradient(135deg,#f59e0b,#ef4444);display:flex;align-items:center;justify-content:center;font-size:2rem;border:3px solid rgba(245,158,11,0.3);">🧑‍💼</div>
+        <h3 style="font-size:1.05rem;margin-bottom:4px;">Karan Mehta</h3>
+        <div style="color:#fbbf24;font-size:0.82rem;font-weight:600;margin-bottom:10px;">COO & Co-Founder</div>
+        <p style="color:var(--text-3);font-size:0.82rem;line-height:1.6;">Ex-Zepto. Scaled operations in 8 cities. Expert in vendor networks and supply chain logistics.</p>
+      </div>
+      <div class="glass-card" style="padding:28px;text-align:center;" class="reveal delay-400">
+        <div style="width:72px;height:72px;border-radius:50%;margin:0 auto 16px;background:linear-gradient(135deg,#c084fc,#818cf8);display:flex;align-items:center;justify-content:center;font-size:2rem;border:3px solid rgba(192,132,252,0.3);">👩‍🎨</div>
+        <h3 style="font-size:1.05rem;margin-bottom:4px;">Priya Reddy</h3>
+        <div style="color:#c4b5fd;font-size:0.82rem;font-weight:600;margin-bottom:10px;">Head of Design</div>
+        <p style="color:var(--text-3);font-size:0.82rem;line-height:1.6;">Ex-Zomato Design Lead. Built all user experience flows that achieved 4.8★ App Store rating.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BACKERS -->
+<section class="section">
+  <div class="container">
+    <div style="text-align:center;margin-bottom:48px;" class="reveal">
+      <div class="section-tag">🏦 Backed By</div>
+      <h2 class="section-title" style="font-size:2.5rem;">Investors Who<br/><span class="text-gradient">Believe in the Mission</span></h2>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:24px;justify-content:center;" class="reveal">
+      <div class="glass-sm" style="padding:24px 40px;display:flex;align-items:center;gap:12px;">
+        <span style="font-size:1.5rem;">🌱</span>
+        <div>
+          <div style="font-weight:700;font-size:1rem;">GreenTech Ventures</div>
+          <div style="color:var(--text-3);font-size:0.78rem;">Lead Investor · Series A</div>
+        </div>
+      </div>
+      <div class="glass-sm" style="padding:24px 40px;display:flex;align-items:center;gap:12px;">
+        <span style="font-size:1.5rem;">🌎</span>
+        <div>
+          <div style="font-weight:700;font-size:1rem;">Sustainability Fund</div>
+          <div style="color:var(--text-3);font-size:0.78rem;">Co-Investor · Seed & A</div>
+        </div>
+      </div>
+      <div class="glass-sm" style="padding:24px 40px;display:flex;align-items:center;gap:12px;">
+        <span style="font-size:1.5rem;">🚀</span>
+        <div>
+          <div style="font-weight:700;font-size:1rem;">Y Combinator W24</div>
+          <div style="color:var(--text-3);font-size:0.78rem;">Accelerator · Batch Graduate</div>
+        </div>
+      </div>
+      <div class="glass-sm" style="padding:24px 40px;display:flex;align-items:center;gap:12px;">
+        <span style="font-size:1.5rem;">🏛️</span>
+        <div>
+          <div style="font-weight:700;font-size:1rem;">Climate Angels</div>
+          <div style="color:var(--text-3);font-size:0.78rem;">Angel Network</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="section" style="padding-bottom:140px;">
+  <div class="container">
+    <div style="text-align:center;" class="reveal">
+      <h2 class="section-title">Join the <span class="text-gradient">Movement</span></h2>
+      <p style="color:var(--text-2);max-width:480px;margin:16px auto 40px;line-height:1.7;">Whether you're a user, vendor, or investor — there's a place for you in the Trash2Cash ecosystem.</p>
+      <div style="display:flex;gap:16px;justify-content:center;flex-wrap:wrap;">
+        <a href="scanner.html" class="btn btn-primary">Start Scanning →</a>
+        <a href="contact.html" class="btn btn-ghost">Get in Touch</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <div style="display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:48px;" class="footer-grid">
+      <div>
+        <div class="footer-logo"><div style="width:36px;height:36px;background:linear-gradient(135deg,var(--emerald),var(--cyan));border-radius:10px;display:flex;align-items:center;justify-content:center;">♻️</div>Trash<span>2</span>Cash</div>
+        <p class="footer-desc">AI-powered recycling. Real income. Real impact.</p>
+      </div>
+      <div><div class="footer-heading">Product</div><div class="footer-links"><a href="scanner.html">Scanner</a><a href="dashboard.html">Dashboard</a><a href="vendor.html">Vendors</a></div></div>
+      <div><div class="footer-heading">Company</div><div class="footer-links"><a href="about.html">About</a><a href="contact.html">Contact</a><a href="#">Blog</a></div></div>
+      <div><div class="footer-heading">Legal</div><div class="footer-links"><a href="#">Privacy</a><a href="#">Terms</a></div></div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 Trash2Cash Technologies Pvt. Ltd.</p>
+      <p style="color:var(--emerald);font-size:0.82rem;">🌱 B-Corp Certified</p>
+    </div>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+<script src="js/api.js"></script>
+<script src="js/auth.js"></script>
+</body>
+</html>

@@ -1,0 +1,1124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Trash2Cash — Turn Trash Into Cash | AI-Powered Recycling</title>
+  <meta name="description" content="Transform your waste into real money with AI-powered scanning, smart vendor networks, and instant earnings. Join the recycling revolution." />
+  <meta name="theme-color" content="#020617" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect rx='20' width='100' height='100' fill='%23059669'/><text x='50' y='72' text-anchor='middle' font-size='60'>♻️</text></svg>" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <style>
+    /* ── Hero 3D Canvas Particles ── */
+    #hero-canvas { opacity: 0.6; }
+
+    /* ── Exploded assembly items ── */
+    .assembly-item {
+      position: absolute;
+      opacity: 0;
+      transition: none;
+    }
+
+    /* ── Problem section wave ── */
+    .problem-bg {
+      background: linear-gradient(180deg, var(--bg-base) 0%, rgba(239,68,68,0.03) 50%, var(--bg-base) 100%);
+    }
+
+    /* ── Step Flow ── */
+    .steps-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+      position: relative;
+    }
+
+    .steps-row::before {
+      content: '';
+      position: absolute;
+      top: 52px;
+      left: 12.5%;
+      right: 12.5%;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--emerald), var(--cyan), var(--emerald), transparent);
+      opacity: 0.4;
+    }
+
+    @media (max-width: 900px) {
+      .steps-row { grid-template-columns: 1fr 1fr; }
+      .steps-row::before { display: none; }
+    }
+    @media (max-width: 520px) {
+      .steps-row { grid-template-columns: 1fr; }
+    }
+
+    /* ── Scanner Phone Feature ── */
+    .scanner-section-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+    @media (max-width: 900px) {
+      .scanner-section-grid { grid-template-columns: 1fr; }
+    }
+
+    /* ── Vendor map ── */
+    .vendor-map-container {
+      position: relative;
+      height: 400px;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      background: linear-gradient(135deg, #0a1628 0%, #0d1f3c 50%, #081428 100%);
+      border: 1px solid var(--border);
+    }
+
+    /* ── Wallet animation ── */
+    .earnings-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+    }
+    @media (max-width: 900px) {
+      .earnings-grid { grid-template-columns: 1fr; }
+    }
+
+    /* ── Impact counters ── */
+    .impact-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 32px;
+    }
+    @media (max-width: 700px) {
+      .impact-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 480px) {
+      .impact-grid { grid-template-columns: 1fr; }
+    }
+
+    /* ── Testimonials ── */
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+    @media (max-width: 900px) {
+      .testimonials-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 600px) {
+      .testimonials-grid { grid-template-columns: 1fr; }
+    }
+
+    /* ── Footer grid ── */
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 48px;
+    }
+    @media (max-width: 900px) {
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 520px) {
+      .footer-grid { grid-template-columns: 1fr; }
+    }
+
+    /* ── Waste category pills ── */
+    .waste-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(30,41,59,0.8);
+      border: 1px solid var(--border);
+      border-radius: 50px;
+      padding: 8px 16px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--text-2);
+      transition: all 0.3s;
+      cursor: default;
+    }
+
+    .waste-pill:hover {
+      border-color: var(--emerald);
+      color: var(--text-1);
+      background: rgba(16,185,129,0.08);
+    }
+
+    .waste-pill-dot {
+      width: 8px; height: 8px;
+      border-radius: 50%;
+    }
+
+    /* Map SVG paths */
+    .map-road {
+      stroke: rgba(16,185,129,0.15);
+      stroke-width: 1.5;
+      fill: none;
+      stroke-dasharray: 4 4;
+    }
+
+    .map-road-active {
+      stroke: var(--emerald);
+      stroke-width: 2;
+      fill: none;
+      animation: roadDash 2s linear infinite;
+    }
+
+    @keyframes roadDash {
+      to { stroke-dashoffset: -20; }
+    }
+
+    /* floating hero cards */
+    .hcard {
+      position: absolute;
+      background: rgba(15,23,42,0.85);
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 14px;
+      padding: 12px 16px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      white-space: nowrap;
+      z-index: 5;
+    }
+
+    .hcard .icon { font-size: 1.1rem; }
+  </style>
+</head>
+<body>
+
+<!-- ╔══════════════════════════════════════════════════╗ -->
+<!-- ║              NAVIGATION                          ║ -->
+<!-- ╚══════════════════════════════════════════════════╝ -->
+<nav class="navbar" role="navigation" aria-label="Main navigation">
+  <div class="navbar-inner">
+    <a href="index.html" class="navbar-logo">
+      <div class="navbar-logo-icon">♻️</div>
+      Trash<span>2</span>Cash
+    </a>
+    <div class="navbar-links">
+      <a href="index.html" class="active">Home</a>
+      <a href="about.html">About</a>
+      <a href="scanner.html">Scanner</a>
+      <a href="dashboard.html">Dashboard</a>
+      <a href="vendor.html">Vendors</a>
+      <a href="contact.html">Contact</a>
+    </div>
+    <div class="navbar-actions">
+      <a href="scanner.html" class="btn btn-primary" style="padding:10px 22px;font-size:0.88rem;">
+        🚀 Start Scanning
+      </a>
+    </div>
+    <button class="hamburger" aria-label="Toggle menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<div class="mobile-menu" role="dialog" aria-label="Mobile navigation">
+  <a href="index.html">🏠 Home</a>
+  <a href="about.html">ℹ️ About</a>
+  <a href="scanner.html">📱 Scanner</a>
+  <a href="dashboard.html">📊 Dashboard</a>
+  <a href="vendor.html">🗺️ Vendors</a>
+  <a href="contact.html">✉️ Contact</a>
+  <a href="scanner.html" style="color:var(--emerald);margin-top:8px;">🚀 Start Scanning</a>
+</div>
+
+<!-- Toast Container -->
+<div id="toast-container" style="position:fixed;top:80px;right:20px;z-index:9999;display:flex;flex-direction:column;gap:8px;pointer-events:none;"></div>
+
+<main>
+
+<!-- ╔══════════════════════════════════════════════════╗ -->
+<!-- ║              HERO SECTION                        ║ -->
+<!-- ╚══════════════════════════════════════════════════╝ -->
+<section class="hero" id="hero">
+  <div class="hero-bg">
+    <div class="hero-orb hero-orb-1"></div>
+    <div class="hero-orb hero-orb-2"></div>
+    <div class="hero-orb hero-orb-3"></div>
+    <div class="hero-grid"></div>
+  </div>
+
+  <!-- Floating cards (desktop only) -->
+  <div class="hcard" style="top:22%;left:5%;animation:floatCard 5s ease-in-out infinite;" aria-hidden="true">
+    <span class="icon">♻️</span>
+    <div>
+      <div style="color:var(--emerald);font-size:0.9rem;font-weight:700;">+₹47</div>
+      <div style="color:var(--text-3);font-size:0.7rem;font-weight:400;">Just earned</div>
+    </div>
+  </div>
+  <div class="hcard" style="top:35%;right:4%;animation:floatCard 6s ease-in-out infinite;animation-delay:-2s;" aria-hidden="true">
+    <span class="icon">🤖</span>
+    <div>
+      <div style="color:var(--cyan);font-size:0.88rem;font-weight:700;">AI Detected</div>
+      <div style="color:var(--text-3);font-size:0.7rem;font-weight:400;">Plastic · Grade A</div>
+    </div>
+  </div>
+  <div class="hcard" style="bottom:28%;left:4%;animation:floatCard 7s ease-in-out infinite;animation-delay:-3.5s;" aria-hidden="true">
+    <span class="icon">📦</span>
+    <div>
+      <div style="color:var(--text-1);font-size:0.88rem;font-weight:700;">Pickup En Route</div>
+      <div style="color:var(--text-3);font-size:0.7rem;font-weight:400;">ETA 12 mins</div>
+    </div>
+  </div>
+  <div class="hcard" style="bottom:22%;right:6%;animation:floatCard 5.5s ease-in-out infinite;animation-delay:-1s;" aria-hidden="true">
+    <span class="icon">🌱</span>
+    <div>
+      <div style="color:#86efac;font-size:0.88rem;font-weight:700;">2.4 kg CO₂ saved</div>
+      <div style="color:var(--text-3);font-size:0.7rem;font-weight:400;">This week</div>
+    </div>
+  </div>
+
+  <div class="hero-content">
+    <div class="hero-badge" aria-label="New feature announcement">
+      <span class="hero-badge-dot"></span>
+      AI-Powered Recycling Platform · v2.0 Live
+    </div>
+
+    <h1 class="hero-title">
+      Turn <span class="text-gradient">Trash</span><br/>
+      Into <span class="text-gradient">Cash</span>
+    </h1>
+
+    <p class="hero-subtitle">
+      Scan any waste item with your phone. Our AI instantly identifies, values, and connects you with a pickup vendor — so you earn real money while saving the planet.
+    </p>
+
+    <div class="hero-cta">
+      <a href="scanner.html" class="btn btn-primary" id="hero-cta-scan">
+        📱 Start Scanning Free
+      </a>
+      <a href="#how-it-works" class="btn btn-ghost" id="hero-cta-how">
+        ▶ See How It Works
+      </a>
+    </div>
+
+    <div class="hero-stats">
+      <div class="hero-stat">
+        <span class="num" data-counter data-target="50000" data-suffix="+" data-duration="2000">0</span>
+        <span class="label">Active Users</span>
+      </div>
+      <div class="hero-stat-divider"></div>
+      <div class="hero-stat">
+        <span class="num" data-counter data-target="1200" data-suffix="+" data-duration="1800">0</span>
+        <span class="label">Vendor Partners</span>
+      </div>
+      <div class="hero-stat-divider"></div>
+      <div class="hero-stat">
+        <span class="num" data-counter data-target="480" data-suffix=" Tons" data-duration="2200">0</span>
+        <span class="label">Waste Recycled</span>
+      </div>
+      <div class="hero-stat-divider"></div>
+      <div class="hero-stat">
+        <span class="num" data-counter data-target="4.8" data-suffix="★" data-decimals="1" data-duration="1500">0</span>
+        <span class="label">App Rating</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ╔══════════════════════════════════════════════════╗ -->
+<!-- ║             PROBLEM SECTION                      ║ -->
+<!-- ╚══════════════════════════════════════════════════╝ -->
+<section class="section problem-bg" id="problem">
+  <div class="container">
+    <div style="text-align:center;margin-bottom:64px;" class="reveal">
+      <div class="section-tag">⚠️ The Problem</div>
+      <h2 class="section-title">
+        The World Is Drowning<br/>In <span class="text-gradient">Waste</span>
+      </h2>
+      <p class="section-desc" style="margin:0 auto;">
+        Every year, billions of tons of recyclable waste ends up in landfills — while people miss out on real income and our environment suffers irreversible damage.
+      </p>
+    </div>
+
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:24px;">
+      <div class="glass-card stat-card reveal delay-100">
+        <div class="stat-number" style="color:#f87171;" data-counter data-target="2.12" data-suffix="B" data-decimals="2" data-duration="2500">0</div>
+        <div class="stat-label">Tons of waste generated annually worldwide</div>
+        <div style="margin-top:12px;font-size:1.8rem;">🗑️</div>
+      </div>
+      <div class="glass-card stat-card reveal delay-200">
+        <div class="stat-number" style="color:#fb923c;" data-counter data-target="91" data-suffix="%" data-duration="2000">0</div>
+        <div class="stat-label">Plastic that is NOT recycled globally</div>
+        <div style="margin-top:12px;font-size:1.8rem;">♻️</div>
+      </div>
+      <div class="glass-card stat-card reveal delay-300">
+        <div class="stat-number" style="color:#facc15;" data-counter data-target="400" data-suffix="M+" data-duration="2200">0</div>
+        <div class="stat-label">People who could earn extra income from recycling</div>
+        <div style="margin-top:12px;font-size:1.8rem;">💸</div>
+      </div>
+      <div class="glass-card stat-card reveal delay-400">
+        <div class="stat-number" style="color:#a78bfa;" data-counter data-target="3.5" data-suffix="T$" data-decimals="1" data-duration="2800">0</div>
+        <div class="stat-label">Value of recyclables wasted every year</div>
+        <div style="margin-top:12px;font-size:1.8rem;">💡</div>
+      </div>
+    </div>
+
+    <!-- Waste pills -->
+    <div style="margin-top:48px;text-align:center;" class="reveal">
+      <p style="color:var(--text-3);font-size:0.85rem;margin-bottom:20px;letter-spacing:0.06em;text-transform:uppercase;">Waste We Help Recycle</p>
+      <div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center;">
+        <div class="waste-pill"><span class="waste-pill-dot" style="background:#60a5fa;"></span>Plastic</div>
+        <div class="waste-pill"><span class="waste-pill-dot" style="background:#a3e635;"></span>Paper</div>
+        <div class="waste-pill"><span class="waste-pill-dot" style="background:#fb923c;"></span>Metal</div>
+        <div class="waste-pill"><span class="waste-pill-dot" style="background:#34d399;"></span>Glass</div>
+        <div class="waste-pill"><span class="waste-pill-dot" style="background:#f472b6;"></span>E-Waste</div>
+        <div class="waste-pill"><span class="waste-pill-dot" style="background:#fbbf24;"></span>Rubber</div>
+        <div class="waste-pill"><span class="waste-pill-dot" style="background:#c084fc;"></span>Cloth</div>
+        <div class="waste-pill"><span class="waste-pill-dot" style="background:#38bdf8;"></span>Cardboard</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ╔══════════════════════════════════════════════════╗ -->
+<!-- ║             HOW IT WORKS                         ║ -->
+<!-- ╚══════════════════════════════════════════════════╝ -->
+<section class="section" id="how-it-works">
+  <div class="container">
+    <div style="text-align:center;margin-bottom:72px;" class="reveal">
+      <div class="section-tag">✨ The Solution</div>
+      <h2 class="section-title">
+        Simple. Smart. <span class="text-gradient">Rewarding.</span>
+      </h2>
+      <p class="section-desc" style="margin:0 auto;">
+        Four simple steps to transform your recyclable waste into real cash — powered by AI.
+      </p>
+    </div>
+
+    <div class="steps-row">
+      <div class="glass-card step-card reveal delay-100" id="step-scan">
+        <div class="step-icon" style="background:rgba(16,185,129,0.12);border:1px solid rgba(16,185,129,0.2);">
+          📱
+          <div class="step-number">1</div>
+        </div>
+        <h3 style="margin-bottom:10px;font-size:1.2rem;">Scan</h3>
+        <p style="color:var(--text-2);font-size:0.9rem;line-height:1.6;">
+          Open the app, point your camera at any waste item. Our AI model identifies the material type in under a second.
+        </p>
+        <div style="margin-top:20px;">
+          <span class="chip chip-green">AI Powered</span>
+        </div>
+      </div>
+
+      <div class="glass-card step-card reveal delay-200" id="step-detect">
+        <div class="step-icon" style="background:rgba(6,182,212,0.12);border:1px solid rgba(6,182,212,0.2);">
+          🤖
+          <div class="step-number" style="background:var(--cyan);">2</div>
+        </div>
+        <h3 style="margin-bottom:10px;font-size:1.2rem;">Detect & Value</h3>
+        <p style="color:var(--text-2);font-size:0.9rem;line-height:1.6;">
+          AI classifies waste grade, calculates market value, and adds it to your collection cart instantly.
+        </p>
+        <div style="margin-top:20px;">
+          <span class="chip chip-cyan">Real-time Pricing</span>
+        </div>
+      </div>
+
+      <div class="glass-card step-card reveal delay-300" id="step-collect">
+        <div class="step-icon" style="background:rgba(59,130,246,0.12);border:1px solid rgba(59,130,246,0.2);">
+          📦
+          <div class="step-number" style="background:var(--blue);">3</div>
+        </div>
+        <h3 style="margin-bottom:10px;font-size:1.2rem;">Schedule Pickup</h3>
+        <p style="color:var(--text-2);font-size:0.9rem;line-height:1.6;">
+          A verified vendor near you accepts the pickup. Track them live on the map as they head your way.
+        </p>
+        <div style="margin-top:20px;">
+          <span class="chip chip-blue">Live Tracking</span>
+        </div>
+      </div>
+
+      <div class="glass-card step-card reveal delay-400" id="step-earn">
+        <div class="step-icon" style="background:rgba(251,191,36,0.12);border:1px solid rgba(251,191,36,0.2);">
+          💰
+          <div class="step-number" style="background:#f59e0b;">4</div>
+        </div>
+        <h3 style="margin-bottom:10px;font-size:1.2rem;">Earn Cash</h3>
+        <p style="color:var(--text-2);font-size:0.9rem;line-height:1.6;">
+          Money hits your Trash2Cash wallet instantly after pickup. Withdraw anytime via UPI, bank, or crypto.
+        </p>
+        <div style="margin-top:20px;">
+          <span class="chip" style="background:rgba(251,191,36,0.1);color:#fbbf24;border:1px solid rgba(251,191,36,0.25);">Instant Payout</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ╔══════════════════════════════════════════════════╗ -->
+<!-- ║           AI SCANNER PREVIEW                     ║ -->
+<!-- ╚══════════════════════════════════════════════════╝ -->
+<section class="section" id="scanner-preview" style="background:linear-gradient(180deg,var(--bg-base) 0%,rgba(6,182,212,0.03) 50%,var(--bg-base) 100%);">
+  <div class="container">
+    <div class="scanner-section-grid">
+      <!-- Phone Mockup -->
+      <div style="display:flex;justify-content:center;align-items:center;position:relative;" class="reveal-left">
+        <!-- Glow behind phone -->
+        <div style="position:absolute;width:300px;height:300px;border-radius:50%;background:radial-gradient(circle,rgba(16,185,129,0.2),transparent);filter:blur(40px);z-index:0;"></div>
+
+        <div class="phone-mockup" style="position:relative;z-index:1;">
+          <div class="phone-notch"></div>
+          <div class="phone-screen">
+            <!-- Header -->
+            <div style="padding:48px 16px 12px;display:flex;align-items:center;justify-content:space-between;">
+              <span style="font-size:0.7rem;color:var(--text-3);">Trash2Cash AI</span>
+              <span style="font-size:0.7rem;color:var(--emerald);">● LIVE</span>
+            </div>
+
+            <!-- Scan Area -->
+            <div style="position:relative;margin:8px 20px;aspect-ratio:1;border-radius:12px;overflow:hidden;background:rgba(255,255,255,0.03);">
+              <!-- Target image placeholder -->
+              <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:3.5rem;opacity:0.4;">🍶</div>
+
+              <!-- Corners -->
+              <div class="scan-corner" style="top:10px;left:10px;border-width:3px 0 0 3px;border-radius:4px 0 0 0;"></div>
+              <div class="scan-corner" style="top:10px;right:10px;border-width:3px 3px 0 0;border-radius:0 4px 0 0;"></div>
+              <div class="scan-corner" style="bottom:10px;left:10px;border-width:0 0 3px 3px;border-radius:0 0 0 4px;"></div>
+              <div class="scan-corner" style="bottom:10px;right:10px;border-width:0 3px 3px 0;border-radius:0 0 4px 0;"></div>
+
+              <!-- Laser -->
+              <div class="scanner-laser"></div>
+
+              <!-- Detection label -->
+              <div id="scan-label" style="position:absolute;bottom:12px;left:50%;transform:translateX(-50%);background:rgba(16,185,129,0.9);color:#fff;padding:4px 14px;border-radius:50px;font-size:0.7rem;font-weight:700;white-space:nowrap;animation:fadeInUp 0.5s ease;">
+                Plastic Bottle — ₹3.50
+              </div>
+            </div>
+
+            <!-- Results -->
+            <div style="padding:12px 16px;">
+              <div id="scan-items" style="display:flex;flex-direction:column;gap:6px;">
+                <div class="phone-scan-row" style="display:flex;align-items:center;justify-content:space-between;background:rgba(16,185,129,0.1);border:1px solid rgba(16,185,129,0.2);border-radius:8px;padding:8px 10px;">
+                  <div style="display:flex;align-items:center;gap:6px;">
+                    <span style="font-size:0.9rem;">🍶</span>
+                    <span style="font-size:0.72rem;font-weight:600;">Plastic Bottle</span>
+                  </div>
+                  <span style="font-size:0.72rem;color:var(--emerald);font-weight:700;">₹3.50</span>
+                </div>
+                <div class="phone-scan-row" style="display:flex;align-items:center;justify-content:space-between;background:rgba(30,41,59,0.6);border:1px solid var(--border);border-radius:8px;padding:8px 10px;opacity:0.6;">
+                  <div style="display:flex;align-items:center;gap:6px;">
+                    <span style="font-size:0.9rem;">📰</span>
+                    <span style="font-size:0.72rem;font-weight:600;">Paper Scrap</span>
+                  </div>
+                  <span style="font-size:0.72rem;color:var(--text-3);font-weight:700;">₹1.20</span>
+                </div>
+                <div class="phone-scan-row" style="display:flex;align-items:center;justify-content:space-between;background:rgba(30,41,59,0.6);border:1px solid var(--border);border-radius:8px;padding:8px 10px;opacity:0.6;">
+                  <div style="display:flex;align-items:center;gap:6px;">
+                    <span style="font-size:0.9rem;">🥫</span>
+                    <span style="font-size:0.72rem;font-weight:600;">Metal Can</span>
+                  </div>
+                  <span style="font-size:0.72rem;color:var(--text-3);font-weight:700;">₹8.00</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Bottom CTA -->
+            <div style="padding:8px 16px 16px;">
+              <a href="scanner.html" style="display:block;background:linear-gradient(135deg,var(--emerald),var(--cyan));color:#fff;text-align:center;padding:10px;border-radius:10px;font-size:0.78rem;font-weight:700;">
+                Request Pickup →
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Features list -->
+      <div class="reveal-right">
+        <div class="section-tag">🤖 AI Scanner</div>
+        <h2 class="section-title">
+          Our AI Sees<br/><span class="text-gradient">Every Detail</span>
+        </h2>
+        <p class="section-desc" style="margin-bottom:40px;">
+          Trained on 500,000+ waste images, our model achieves 97% accuracy in detecting material type, grade, and market value — in real time.
+        </p>
+
+        <div style="display:flex;flex-direction:column;gap:20px;">
+          <div style="display:flex;gap:16px;align-items:flex-start;">
+            <div style="width:44px;height:44px;flex-shrink:0;background:rgba(16,185,129,0.1);border:1px solid rgba(16,185,129,0.2);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.1rem;">⚡</div>
+            <div>
+              <h4 style="font-size:1rem;margin-bottom:4px;">Under 1 Second Detection</h4>
+              <p style="color:var(--text-2);font-size:0.88rem;line-height:1.6;">Real-time inference on-device. No waiting. No upload.</p>
+            </div>
+          </div>
+          <div style="display:flex;gap:16px;align-items:flex-start;">
+            <div style="width:44px;height:44px;flex-shrink:0;background:rgba(6,182,212,0.1);border:1px solid rgba(6,182,212,0.2);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.1rem;">🎯</div>
+            <div>
+              <h4 style="font-size:1rem;margin-bottom:4px;">8 Waste Categories</h4>
+              <p style="color:var(--text-2);font-size:0.88rem;line-height:1.6;">Plastic, Paper, Metal, Glass, E-Waste, Rubber, Cloth, Cardboard.</p>
+            </div>
+          </div>
+          <div style="display:flex;gap:16px;align-items:flex-start;">
+            <div style="width:44px;height:44px;flex-shrink:0;background:rgba(59,130,246,0.1);border:1px solid rgba(59,130,246,0.2);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.1rem;">💹</div>
+            <div>
+              <h4 style="font-size:1rem;margin-bottom:4px;">Live Market Pricing</h4>
+              <p style="color:var(--text-2);font-size:0.88rem;line-height:1.6;">Prices updated daily from 1,200+ vendor partners across India.</p>
+            </div>
+          </div>
+          <div style="display:flex;gap:16px;align-items:flex-start;">
+            <div style="width:44px;height:44px;flex-shrink:0;background:rgba(251,191,36,0.1);border:1px solid rgba(251,191,36,0.2);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.1rem;">🛡️</div>
+            <div>
+              <h4 style="font-size:1rem;margin-bottom:4px;">Tamper-Proof Records</h4>
+              <p style="color:var(--text-2);font-size:0.88rem;line-height:1.6;">Every transaction is logged & verified. Fair pay, always.</p>
+            </div>
+          </div>
+        </div>
+
+        <div style="margin-top:36px;">
+          <a href="scanner.html" class="btn btn-primary">Try Scanner Now →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ╔══════════════════════════════════════════════════╗ -->
+<!-- ║             VENDOR NETWORK                       ║ -->
+<!-- ╚══════════════════════════════════════════════════╝ -->
+<section class="section" id="vendor-network">
+  <div class="container">
+    <div style="text-align:center;margin-bottom:64px;" class="reveal">
+      <div class="section-tag">🗺️ Vendor Network</div>
+      <h2 class="section-title">
+        1,200+ Pickup Partners<br/><span class="text-gradient">Near You</span>
+      </h2>
+      <p class="section-desc" style="margin:0 auto;">
+        Our growing network of verified collectors and recycling vendors covers every major city across India. Real-time availability, transparent pricing.
+      </p>
+    </div>
+
+    <!-- Map -->
+    <div class="vendor-map-container reveal" id="vendor-map">
+      <!-- SVG Map -->
+      <svg width="100%" height="100%" viewBox="0 0 800 400" xmlns="http://www.w3.org/2000/svg" style="position:absolute;inset:0;">
+        <!-- Grid lines -->
+        <defs>
+          <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+            <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(16,185,129,0.07)" stroke-width="0.5"/>
+          </pattern>
+        </defs>
+        <rect width="100%" height="100%" fill="url(#grid)"/>
+
+        <!-- Route paths -->
+        <path d="M 150 200 Q 300 120 400 200 T 650 200" class="map-road-active" stroke-dasharray="8 4"/>
+        <path d="M 200 300 Q 350 240 500 300 T 700 280" class="map-road" stroke-dasharray="4 6"/>
+        <path d="M 100 150 L 300 150 L 400 200 L 550 160 L 680 150" class="map-road"/>
+
+        <!-- Route dots -->
+        <circle cx="150" cy="200" r="4" fill="var(--emerald)" opacity="0.6"/>
+        <circle cx="300" cy="150" r="3" fill="var(--cyan)" opacity="0.5"/>
+        <circle cx="500" cy="200" r="4" fill="var(--emerald)" opacity="0.6"/>
+        <circle cx="650" cy="200" r="3" fill="var(--cyan)" opacity="0.5"/>
+
+        <!-- Pulse circles for active vendors -->
+        <circle cx="400" cy="200" r="12" fill="var(--emerald)" opacity="0.15">
+          <animate attributeName="r" values="12;24;12" dur="2s" repeatCount="indefinite"/>
+          <animate attributeName="opacity" values="0.15;0;0.15" dur="2s" repeatCount="indefinite"/>
+        </circle>
+        <circle cx="400" cy="200" r="8" fill="var(--emerald)" opacity="0.4">
+          <animate attributeName="r" values="8;16;8" dur="2s" repeatCount="indefinite" begin="0.5s"/>
+          <animate attributeName="opacity" values="0.4;0;0.4" dur="2s" repeatCount="indefinite" begin="0.5s"/>
+        </circle>
+      </svg>
+
+      <!-- Map Pins -->
+      <div style="position:absolute;inset:0;">
+        <!-- Pin 1 -->
+        <div class="map-pin" style="top:35%;left:45%;" data-tooltip="GreenCycle Hub">
+          <div class="map-pin-icon" style="background:var(--emerald);"><span>♻️</span></div>
+        </div>
+        <!-- Pin 2 -->
+        <div class="map-pin" style="top:22%;left:18%;" data-tooltip="EcoPickup Noida">
+          <div class="map-pin-icon" style="background:var(--cyan);width:28px;height:28px;"><span>🚛</span></div>
+        </div>
+        <!-- Pin 3 -->
+        <div class="map-pin" style="top:55%;left:65%;" data-tooltip="ScrappKing Delhi">
+          <div class="map-pin-icon" style="background:var(--blue);width:28px;height:28px;"><span>🏭</span></div>
+        </div>
+        <!-- Pin 4 -->
+        <div class="map-pin" style="top:30%;left:70%;" data-tooltip="MetalMart Gurgaon">
+          <div class="map-pin-icon" style="background:#f59e0b;width:28px;height:28px;"><span>🔩</span></div>
+        </div>
+        <!-- Pin 5 -->
+        <div class="map-pin" style="top:65%;left:25%;" data-tooltip="PaperCycle Lajpat">
+          <div class="map-pin-icon" style="background:#a78bfa;width:28px;height:28px;"><span>📄</span></div>
+        </div>
+        <!-- User Pin -->
+        <div class="map-pin" style="top:48%;left:35%;" data-tooltip="You are here">
+          <div style="width:36px;height:36px;background:linear-gradient(135deg,var(--emerald),var(--cyan));border-radius:50%;display:flex;align-items:center;justify-content:center;border:3px solid rgba(255,255,255,0.3);box-shadow:0 0 20px rgba(16,185,129,0.6);">
+            <span style="font-size:1rem;">📍</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Map Stats Bar -->
+      <div style="position:absolute;bottom:0;left:0;right:0;background:rgba(2,6,23,0.85);backdrop-filter:blur(12px);border-top:1px solid var(--border);padding:16px 24px;display:flex;gap:40px;flex-wrap:wrap;">
+        <div style="display:flex;align-items:center;gap:10px;">
+          <div style="width:10px;height:10px;border-radius:50%;background:var(--emerald);box-shadow:0 0 8px var(--emerald);"></div>
+          <span style="font-size:0.85rem;color:var(--text-2);">3 Vendors Online Nearby</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:10px;">
+          <span style="font-size:0.85rem;color:var(--text-3);">🚛 Closest: 1.2 km · ETA 8 mins</span>
+        </div>
+        <div style="margin-left:auto;display:flex;align-items:center;gap:8px;">
+          <span style="font-size:0.85rem;color:var(--emerald);font-weight:600;">● Live</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Vendor Feature Pills -->
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin-top:32px;" class="reveal">
+      <div class="glass-sm" style="padding:20px;display:flex;align-items:center;gap:14px;">
+        <span style="font-size:1.5rem;">🔒</span>
+        <div>
+          <div style="font-weight:700;font-size:0.95rem;margin-bottom:2px;">Verified Vendors</div>
+          <div style="color:var(--text-3);font-size:0.8rem;">KYC-checked partners only</div>
+        </div>
+      </div>
+      <div class="glass-sm" style="padding:20px;display:flex;align-items:center;gap:14px;">
+        <span style="font-size:1.5rem;">📍</span>
+        <div>
+          <div style="font-weight:700;font-size:0.95rem;margin-bottom:2px;">Live GPS Tracking</div>
+          <div style="color:var(--text-3);font-size:0.8rem;">Know exactly where they are</div>
+        </div>
+      </div>
+      <div class="glass-sm" style="padding:20px;display:flex;align-items:center;gap:14px;">
+        <span style="font-size:1.5rem;">⚖️</span>
+        <div>
+          <div style="font-weight:700;font-size:0.95rem;margin-bottom:2px;">Fair Pricing</div>
+          <div style="color:var(--text-3);font-size:0.8rem;">Market-rate, transparent pricing</div>
+        </div>
+      </div>
+      <div class="glass-sm" style="padding:20px;display:flex;align-items:center;gap:14px;">
+        <span style="font-size:1.5rem;">⭐</span>
+        <div>
+          <div style="font-weight:700;font-size:0.95rem;margin-bottom:2px;">Rated & Reviewed</div>
+          <div style="color:var(--text-3);font-size:0.8rem;">Community-powered trust system</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ╔══════════════════════════════════════════════════╗ -->
+<!-- ║             EARNINGS SECTION                     ║ -->
+<!-- ╚══════════════════════════════════════════════════╝ -->
+<section class="section" id="earnings" style="background:linear-gradient(180deg,var(--bg-base) 0%,rgba(251,191,36,0.02) 50%,var(--bg-base) 100%);">
+  <div class="container">
+    <div class="earnings-grid">
+      <!-- Left: Wallet UI -->
+      <div class="reveal-left">
+        <!-- Wallet Card -->
+        <div style="background:linear-gradient(135deg,#1e293b,#0f172a);border:1px solid rgba(255,255,255,0.1);border-radius:24px;padding:32px;position:relative;overflow:hidden;max-width:360px;">
+          <!-- Card glow -->
+          <div style="position:absolute;top:-40px;right:-40px;width:160px;height:160px;border-radius:50%;background:radial-gradient(circle,rgba(251,191,36,0.15),transparent);filter:blur(30px);"></div>
+
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:28px;">
+            <div style="font-size:0.8rem;color:var(--text-3);letter-spacing:0.08em;text-transform:uppercase;">Your Wallet</div>
+            <div style="background:rgba(251,191,36,0.1);border:1px solid rgba(251,191,36,0.3);color:#fbbf24;padding:4px 10px;border-radius:50px;font-size:0.75rem;font-weight:600;">Active</div>
+          </div>
+
+          <div style="margin-bottom:28px;">
+            <div style="font-size:0.85rem;color:var(--text-3);margin-bottom:8px;">Total Earned</div>
+            <div style="font-family:'Outfit',sans-serif;font-size:3rem;font-weight:900;line-height:1;">
+              ₹<span data-counter data-target="2847" data-duration="3000">0</span>
+            </div>
+            <div style="color:var(--emerald);font-size:0.85rem;margin-top:6px;">↑ +₹340 this week</div>
+          </div>
+
+          <!-- Transaction items -->
+          <div style="display:flex;flex-direction:column;gap:10px;margin-bottom:24px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 14px;background:rgba(255,255,255,0.04);border-radius:10px;border:1px solid var(--border);">
+              <div style="display:flex;align-items:center;gap:10px;">
+                <span>♻️</span>
+                <div>
+                  <div style="font-size:0.82rem;font-weight:600;">Plastic — 2.3kg</div>
+                  <div style="font-size:0.72rem;color:var(--text-3);">Today, 10:24 AM</div>
+                </div>
+              </div>
+              <span style="color:var(--emerald);font-weight:700;font-size:0.9rem;">+₹80</span>
+            </div>
+            <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 14px;background:rgba(255,255,255,0.04);border-radius:10px;border:1px solid var(--border);">
+              <div style="display:flex;align-items:center;gap:10px;">
+                <span>🥫</span>
+                <div>
+                  <div style="font-size:0.82rem;font-weight:600;">Metal — 1.1kg</div>
+                  <div style="font-size:0.72rem;color:var(--text-3);">Yesterday, 3:15 PM</div>
+                </div>
+              </div>
+              <span style="color:var(--emerald);font-weight:700;font-size:0.9rem;">+₹88</span>
+            </div>
+            <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 14px;background:rgba(255,255,255,0.04);border-radius:10px;border:1px solid var(--border);">
+              <div style="display:flex;align-items:center;gap:10px;">
+                <span>📰</span>
+                <div>
+                  <div style="font-size:0.82rem;font-weight:600;">Paper — 4.5kg</div>
+                  <div style="font-size:0.72rem;color:var(--text-3);">2 days ago</div>
+                </div>
+              </div>
+              <span style="color:var(--emerald);font-weight:700;font-size:0.9rem;">+₹54</span>
+            </div>
+          </div>
+
+          <a href="dashboard.html" style="display:block;background:linear-gradient(135deg,var(--emerald),var(--cyan));color:#fff;text-align:center;padding:12px;border-radius:12px;font-weight:600;font-size:0.9rem;">
+            View Full Dashboard →
+          </a>
+        </div>
+      </div>
+
+      <!-- Right: Copy -->
+      <div class="reveal-right">
+        <div class="section-tag">💰 Earn Real Money</div>
+        <h2 class="section-title">
+          Your Trash, Your<br/><span class="text-gradient">Cash Flow</span>
+        </h2>
+        <p class="section-desc" style="margin-bottom:40px;">
+          Average users earn ₹800–₹3,000/month just by recycling their household waste. Power users earn much more.
+        </p>
+
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-bottom:36px;">
+          <div style="background:rgba(16,185,129,0.06);border:1px solid rgba(16,185,129,0.15);border-radius:16px;padding:20px;">
+            <div style="font-size:1.8rem;font-weight:900;font-family:'Outfit',sans-serif;color:var(--emerald-l);">₹800</div>
+            <div style="font-size:0.8rem;color:var(--text-3);margin-top:4px;">Average monthly earnings</div>
+          </div>
+          <div style="background:rgba(251,191,36,0.06);border:1px solid rgba(251,191,36,0.15);border-radius:16px;padding:20px;">
+            <div style="font-size:1.8rem;font-weight:900;font-family:'Outfit',sans-serif;color:#fbbf24;">5 min</div>
+            <div style="font-size:0.8rem;color:var(--text-3);margin-top:4px;">Average time per transaction</div>
+          </div>
+          <div style="background:rgba(6,182,212,0.06);border:1px solid rgba(6,182,212,0.15);border-radius:16px;padding:20px;">
+            <div style="font-size:1.8rem;font-weight:900;font-family:'Outfit',sans-serif;color:#22d3ee;">UPI</div>
+            <div style="font-size:0.8rem;color:var(--text-3);margin-top:4px;">Instant payout method</div>
+          </div>
+          <div style="background:rgba(167,139,250,0.06);border:1px solid rgba(167,139,250,0.15);border-radius:16px;padding:20px;">
+            <div style="font-size:1.8rem;font-weight:900;font-family:'Outfit',sans-serif;color:#c4b5fd;">0%</div>
+            <div style="font-size:0.8rem;color:var(--text-3);margin-top:4px;">Platform fee always</div>
+          </div>
+        </div>
+
+        <a href="scanner.html" class="btn btn-primary">Start Earning Now →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ╔══════════════════════════════════════════════════╗ -->
+<!-- ║          ENVIRONMENTAL IMPACT                    ║ -->
+<!-- ╚══════════════════════════════════════════════════╝ -->
+<section class="section" id="impact">
+  <div class="container">
+    <div style="text-align:center;margin-bottom:64px;" class="reveal">
+      <div class="section-tag">🌍 Environmental Impact</div>
+      <h2 class="section-title">
+        Every Scan<br/><span class="text-gradient">Saves the Planet</span>
+      </h2>
+      <p class="section-desc" style="margin:0 auto;">
+        Our community's collective action is creating measurable, real-world environmental change — tracked live.
+      </p>
+    </div>
+
+    <div class="impact-grid">
+      <div class="glass-card" style="padding:36px;text-align:center;" class="reveal delay-100">
+        <div class="impact-ring">
+          <svg viewBox="0 0 120 120">
+            <circle class="impact-ring-track" cx="60" cy="60" r="50"/>
+            <circle class="impact-ring-fill" cx="60" cy="60" r="50" stroke="var(--emerald)" data-percent="78"/>
+          </svg>
+          <div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;">
+            <span style="font-size:1.8rem;">🌳</span>
+          </div>
+        </div>
+        <div style="font-family:'Outfit',sans-serif;font-size:2.5rem;font-weight:900;color:var(--emerald-l);">
+          <span data-counter data-target="12800" data-suffix="+" data-duration="2500">0</span>
+        </div>
+        <div style="color:var(--text-2);margin-top:8px;font-size:0.95rem;">Trees Equivalent Saved</div>
+        <div style="margin-top:12px;font-size:0.8rem;color:var(--text-3);">From paper & cardboard recycling</div>
+      </div>
+
+      <div class="glass-card" style="padding:36px;text-align:center;" class="reveal delay-200">
+        <div class="impact-ring">
+          <svg viewBox="0 0 120 120">
+            <circle class="impact-ring-track" cx="60" cy="60" r="50"/>
+            <circle class="impact-ring-fill" cx="60" cy="60" r="50" stroke="var(--cyan)" data-percent="65"/>
+          </svg>
+          <div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;">
+            <span style="font-size:1.8rem;">🌫️</span>
+          </div>
+        </div>
+        <div style="font-family:'Outfit',sans-serif;font-size:2.5rem;font-weight:900;color:#22d3ee;">
+          <span data-counter data-target="480" data-suffix=" T" data-duration="2200">0</span>
+        </div>
+        <div style="color:var(--text-2);margin-top:8px;font-size:0.95rem;">CO₂ Emissions Reduced</div>
+        <div style="margin-top:12px;font-size:0.8rem;color:var(--text-3);">Equivalent to 10,000 car trips</div>
+      </div>
+
+      <div class="glass-card" style="padding:36px;text-align:center;" class="reveal delay-300">
+        <div class="impact-ring">
+          <svg viewBox="0 0 120 120">
+            <circle class="impact-ring-track" cx="60" cy="60" r="50"/>
+            <circle class="impact-ring-fill" cx="60" cy="60" r="50" stroke="#f59e0b" data-percent="90"/>
+          </svg>
+          <div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;">
+            <span style="font-size:1.8rem;">♻️</span>
+          </div>
+        </div>
+        <div style="font-family:'Outfit',sans-serif;font-size:2.5rem;font-weight:900;color:#fbbf24;">
+          <span data-counter data-target="680" data-suffix=" T" data-duration="2800">0</span>
+        </div>
+        <div style="color:var(--text-2);margin-top:8px;font-size:0.95rem;">Total Waste Recycled</div>
+        <div style="margin-top:12px;font-size:0.8rem;color:var(--text-3);">Saved from landfill forever</div>
+      </div>
+    </div>
+
+    <!-- Live counter bar -->
+    <div style="margin-top:48px;padding:28px 36px;background:linear-gradient(135deg,rgba(16,185,129,0.08),rgba(6,182,212,0.08));border:1px solid rgba(16,185,129,0.2);border-radius:var(--radius-lg);display:flex;align-items:center;justify-content:center;gap:48px;flex-wrap:wrap;" class="reveal">
+      <div style="text-align:center;">
+        <div style="font-size:0.75rem;color:var(--text-3);letter-spacing:0.08em;text-transform:uppercase;margin-bottom:6px;">Scans Today</div>
+        <div style="font-family:'Outfit',sans-serif;font-size:1.8rem;font-weight:900;color:var(--emerald);">
+          <span data-counter data-target="1247" data-duration="2000">0</span>
+        </div>
+      </div>
+      <div style="width:1px;height:40px;background:var(--border);"></div>
+      <div style="text-align:center;">
+        <div style="font-size:0.75rem;color:var(--text-3);letter-spacing:0.08em;text-transform:uppercase;margin-bottom:6px;">Money Paid Out Today</div>
+        <div style="font-family:'Outfit',sans-serif;font-size:1.8rem;font-weight:900;color:#fbbf24;">
+          ₹<span data-counter data-target="94820" data-duration="2500">0</span>
+        </div>
+      </div>
+      <div style="width:1px;height:40px;background:var(--border);"></div>
+      <div style="text-align:center;">
+        <div style="font-size:0.75rem;color:var(--text-3);letter-spacing:0.08em;text-transform:uppercase;margin-bottom:6px;">Vendors Active Now</div>
+        <div style="font-family:'Outfit',sans-serif;font-size:1.8rem;font-weight:900;color:var(--cyan);">
+          <span data-counter data-target="342" data-duration="1800">0</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ╔══════════════════════════════════════════════════╗ -->
+<!-- ║             TESTIMONIALS                         ║ -->
+<!-- ╚══════════════════════════════════════════════════╝ -->
+<section class="section" id="community" style="background:linear-gradient(180deg,var(--bg-base) 0%,rgba(16,185,129,0.02) 50%,var(--bg-base) 100%);">
+  <div class="container">
+    <div style="text-align:center;margin-bottom:64px;" class="reveal">
+      <div class="section-tag">❤️ Community</div>
+      <h2 class="section-title">
+        Real People.<br/><span class="text-gradient">Real Earnings.</span>
+      </h2>
+    </div>
+
+    <div class="testimonials-grid">
+      <div class="glass-card testimonial-card reveal delay-100">
+        <div style="display:flex;gap:4px;margin-bottom:16px;">
+          <span style="color:#fbbf24;">★★★★★</span>
+        </div>
+        <p style="color:var(--text-2);font-size:0.95rem;line-height:1.7;margin-bottom:20px;">
+          "I earn ₹1,200 extra every month just by scanning my household plastic and paper. The pickup is always on time. This app changed how I think about waste!"
+        </p>
+        <div style="display:flex;align-items:center;gap:12px;">
+          <div style="width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,var(--emerald),var(--cyan));display:flex;align-items:center;justify-content:center;font-size:1.1rem;">👩</div>
+          <div>
+            <div style="font-weight:600;font-size:0.9rem;">Priya Sharma</div>
+            <div style="color:var(--text-3);font-size:0.78rem;">Homemaker, Delhi</div>
+          </div>
+          <span class="chip chip-green" style="margin-left:auto;font-size:0.7rem;">₹14,400/yr</span>
+        </div>
+      </div>
+
+      <div class="glass-card testimonial-card reveal delay-200">
+        <div style="display:flex;gap:4px;margin-bottom:16px;">
+          <span style="color:#fbbf24;">★★★★★</span>
+        </div>
+        <p style="color:var(--text-2);font-size:0.95rem;line-height:1.7;margin-bottom:20px;">
+          "As a vendor, I've tripled my scrap collection volume in 3 months. The route optimization and digital payments have modernized my entire business."
+        </p>
+        <div style="display:flex;align-items:center;gap:12px;">
+          <div style="width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,var(--blue),var(--cyan));display:flex;align-items:center;justify-content:center;font-size:1.1rem;">👨</div>
+          <div>
+            <div style="font-weight:600;font-size:0.9rem;">Rajan Mehta</div>
+            <div style="color:var(--text-3);font-size:0.78rem;">Vendor Partner, Mumbai</div>
+          </div>
+          <span class="chip chip-blue" style="margin-left:auto;font-size:0.7rem;">Top Vendor</span>
+        </div>
+      </div>
+
+      <div class="glass-card testimonial-card reveal delay-300">
+        <div style="display:flex;gap:4px;margin-bottom:16px;">
+          <span style="color:#fbbf24;">★★★★★</span>
+        </div>
+        <p style="color:var(--text-2);font-size:0.95rem;line-height:1.7;margin-bottom:20px;">
+          "The AI scanner is mind-blowing. It detected 8 different items from my workshop in seconds and scheduled a bulk pickup. Got ₹3,200 in one go!"
+        </p>
+        <div style="display:flex;align-items:center;gap:12px;">
+          <div style="width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,#f59e0b,#f87171);display:flex;align-items:center;justify-content:center;font-size:1.1rem;">🧑</div>
+          <div>
+            <div style="font-weight:600;font-size:0.9rem;">Arjun Patel</div>
+            <div style="color:var(--text-3);font-size:0.78rem;">Workshop Owner, Ahmedabad</div>
+          </div>
+          <span class="chip" style="background:rgba(251,191,36,0.1);color:#fbbf24;border:1px solid rgba(251,191,36,0.25);margin-left:auto;font-size:0.7rem;">₹3,200 Pickup</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Trust badges -->
+    <div style="margin-top:48px;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:32px;" class="reveal">
+      <div style="text-align:center;color:var(--text-3);font-size:0.8rem;">🏢 Featured in</div>
+      <div style="color:var(--text-2);font-weight:600;font-size:1rem;opacity:0.5;">TechCrunch</div>
+      <div style="color:var(--text-2);font-weight:600;font-size:1rem;opacity:0.5;">YourStory</div>
+      <div style="color:var(--text-2);font-weight:600;font-size:1rem;opacity:0.5;">Inc42</div>
+      <div style="color:var(--text-2);font-weight:600;font-size:1rem;opacity:0.5;">ET Startup</div>
+      <div style="color:var(--text-2);font-weight:600;font-size:1rem;opacity:0.5;">NDTV Profit</div>
+    </div>
+  </div>
+</section>
+
+<!-- ╔══════════════════════════════════════════════════╗ -->
+<!-- ║              FINAL CTA                           ║ -->
+<!-- ╚══════════════════════════════════════════════════╝ -->
+<section class="section" id="cta-section">
+  <div class="container">
+    <div style="background:linear-gradient(135deg,rgba(16,185,129,0.1),rgba(6,182,212,0.08),rgba(59,130,246,0.06));border:1px solid rgba(16,185,129,0.2);border-radius:var(--radius-xl);padding:80px 48px;text-align:center;position:relative;overflow:hidden;" class="reveal">
+      <!-- BG glow -->
+      <div style="position:absolute;top:-100px;left:-100px;width:400px;height:400px;border-radius:50%;background:radial-gradient(circle,rgba(16,185,129,0.12),transparent);filter:blur(60px);pointer-events:none;"></div>
+      <div style="position:absolute;bottom:-100px;right:-100px;width:400px;height:400px;border-radius:50%;background:radial-gradient(circle,rgba(6,182,212,0.1),transparent);filter:blur(60px);pointer-events:none;"></div>
+
+      <div class="hero-badge" style="margin-bottom:24px;">
+        <span class="hero-badge-dot"></span>
+        Join 50,000+ Users · Free Forever · No Hidden Fees
+      </div>
+
+      <h2 style="font-size:clamp(2.2rem,5vw,4rem);font-weight:900;letter-spacing:-0.02em;margin-bottom:20px;">
+        Ready to Turn Your<br/><span class="text-gradient">Trash Into Cash?</span>
+      </h2>
+
+      <p style="color:var(--text-2);font-size:1.1rem;max-width:500px;margin:0 auto 48px;line-height:1.7;">
+        Join the movement. Start scanning today, earn real money, and help build a cleaner, greener planet.
+      </p>
+
+      <div style="display:flex;gap:16px;justify-content:center;flex-wrap:wrap;">
+        <a href="scanner.html" class="btn btn-primary" style="font-size:1.05rem;padding:16px 36px;" id="final-cta-primary">
+          🚀 Start Scanning Free
+        </a>
+        <a href="vendor.html" class="btn btn-ghost" style="font-size:1.05rem;padding:16px 36px;" id="final-cta-vendor">
+          🏭 Become a Vendor
+        </a>
+      </div>
+
+      <p style="margin-top:24px;font-size:0.82rem;color:var(--text-3);">
+        No credit card required · Works on any device · 24/7 support
+      </p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ╔══════════════════════════════════════════════════╗ -->
+<!-- ║                FOOTER                            ║ -->
+<!-- ╚══════════════════════════════════════════════════╝ -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-logo">
+          <div style="width:36px;height:36px;background:linear-gradient(135deg,var(--emerald),var(--cyan));border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1rem;">♻️</div>
+          Trash<span>2</span>Cash
+        </div>
+        <p class="footer-desc">
+          AI-powered recycling platform turning everyday waste into real income — for people and the planet.
+        </p>
+        <div class="social-links" style="margin-top:24px;">
+          <a href="#" class="social-link" aria-label="Twitter">𝕏</a>
+          <a href="#" class="social-link" aria-label="Instagram">📸</a>
+          <a href="#" class="social-link" aria-label="LinkedIn">💼</a>
+          <a href="#" class="social-link" aria-label="YouTube">▶️</a>
+        </div>
+      </div>
+
+      <div>
+        <div class="footer-heading">Product</div>
+        <div class="footer-links">
+          <a href="scanner.html">AI Scanner</a>
+          <a href="dashboard.html">Dashboard</a>
+          <a href="vendor.html">Vendor Portal</a>
+          <a href="#">Pricing</a>
+          <a href="#">Changelog</a>
+        </div>
+      </div>
+
+      <div>
+        <div class="footer-heading">Company</div>
+        <div class="footer-links">
+          <a href="about.html">About Us</a>
+          <a href="#">Blog</a>
+          <a href="#">Press</a>
+          <a href="#">Careers</a>
+          <a href="contact.html">Contact</a>
+        </div>
+      </div>
+
+      <div>
+        <div class="footer-heading">Legal</div>
+        <div class="footer-links">
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms of Service</a>
+          <a href="#">Cookie Policy</a>
+          <a href="#">Security</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>© 2025 Trash2Cash Technologies Pvt. Ltd. All rights reserved.</p>
+      <p style="color:var(--emerald);font-size:0.82rem;">🌱 Carbon neutral company</p>
+    </div>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+<script src="js/api.js"></script>
+<script src="js/auth.js"></script>
+<script>
+  /* ── Scanner animation cycle ── */
+  const scanItems = [
+    { emoji:'🍶', name:'Plastic Bottle', price:'₹3.50' },
+    { emoji:'📰', name:'Paper Scrap',    price:'₹1.20' },
+    { emoji:'🥫', name:'Metal Can',      price:'₹8.00' },
+    { emoji:'📦', name:'Cardboard',      price:'₹2.80' },
+  ];
+  let scanIdx = 0;
+
+  setInterval(() => {
+    scanIdx = (scanIdx + 1) % scanItems.length;
+    const item = scanItems[scanIdx];
+    const label = document.getElementById('scan-label');
+    if (label) {
+      label.style.opacity = '0';
+      setTimeout(() => {
+        label.textContent = `${item.name} — ${item.price}`;
+        label.style.opacity = '1';
+        label.style.transition = 'opacity 0.4s';
+      }, 300);
+    }
+  }, 2500);
+
+  /* ── Floating card subtle movement on mousemove ── */
+  document.querySelector('.hero')?.addEventListener('mousemove', e => {
+    const { clientX, clientY } = e;
+    const { innerWidth, innerHeight } = window;
+    const x = (clientX / innerWidth - 0.5) * 20;
+    const y = (clientY / innerHeight - 0.5) * 20;
+    document.querySelectorAll('.hcard').forEach((card, i) => {
+      const factor = (i + 1) * 0.4;
+      card.style.transform = `translate(${x * factor}px, ${y * factor}px)`;
+    });
+  });
+</script>
+</body>
+</html>

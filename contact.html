@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact — Trash2Cash | Get In Touch</title>
+  <meta name="description" content="Reach out for support, partnerships, press, or investment inquiries. We're here to help you join the recycling revolution." />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect rx='20' width='100' height='100' fill='%23059669'/><text x='50' y='72' text-anchor='middle' font-size='60'>♻️</text></svg>" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <style>
+    .contact-hero { min-height: 50vh; display: flex; align-items: center; padding-top: 120px; padding-bottom: 60px; position: relative; overflow: hidden; }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 5fr 7fr;
+      gap: 60px;
+      align-items: start;
+    }
+
+    @media (max-width: 900px) {
+      .contact-grid { grid-template-columns: 1fr; gap: 40px; }
+    }
+
+    /* Form styles */
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    @media (max-width: 600px) { .form-row { grid-template-columns: 1fr; } }
+
+    .form-group { display: flex; flex-direction: column; gap: 8px; }
+    .form-label {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text-2);
+      letter-spacing: 0.02em;
+    }
+
+    .form-textarea {
+      width: 100%;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 14px 18px;
+      color: var(--text-1);
+      font-size: 0.95rem;
+      transition: all 0.3s;
+      resize: vertical;
+      min-height: 140px;
+      font-family: inherit;
+    }
+
+    .form-textarea::placeholder { color: var(--text-3); }
+    .form-textarea:focus {
+      border-color: var(--emerald);
+      background: rgba(16,185,129,0.05);
+      box-shadow: 0 0 0 3px rgba(16,185,129,0.1);
+      outline: none;
+    }
+
+    .contact-card {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      padding: 20px;
+      background: rgba(255,255,255,0.02);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      transition: all 0.3s;
+      cursor: pointer;
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .contact-card:hover {
+      border-color: rgba(16,185,129,0.3);
+      background: rgba(16,185,129,0.04);
+      transform: translateX(4px);
+    }
+
+    .contact-icon {
+      width: 48px; height: 48px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.3rem;
+      flex-shrink: 0;
+    }
+
+    /* Newsletter section */
+    .newsletter-box {
+      background: linear-gradient(135deg, rgba(16,185,129,0.08), rgba(6,182,212,0.05));
+      border: 1px solid rgba(16,185,129,0.2);
+      border-radius: var(--radius-xl);
+      padding: 60px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    @media (max-width: 600px) {
+      .newsletter-box { padding: 40px 24px; }
+    }
+
+    .newsletter-form {
+      display: flex;
+      gap: 12px;
+      max-width: 480px;
+      margin: 0 auto;
+    }
+
+    @media (max-width: 600px) {
+      .newsletter-form { flex-direction: column; }
+    }
+
+    /* FAQ */
+    .faq-item {
+      border-bottom: 1px solid var(--border);
+    }
+
+    .faq-question {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 0;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: color 0.3s;
+      gap: 16px;
+    }
+
+    .faq-question:hover { color: var(--emerald); }
+
+    .faq-arrow {
+      width: 24px; height: 24px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.06);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.8rem;
+      flex-shrink: 0;
+      transition: transform 0.3s, background 0.3s;
+    }
+
+    .faq-item.open .faq-arrow {
+      transform: rotate(180deg);
+      background: rgba(16,185,129,0.15);
+      color: var(--emerald);
+    }
+
+    .faq-answer {
+      color: var(--text-2);
+      font-size: 0.9rem;
+      line-height: 1.7;
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.4s cubic-bezier(0.16, 1, 0.3, 1), padding 0.3s;
+      padding-bottom: 0;
+    }
+
+    .faq-item.open .faq-answer {
+      max-height: 200px;
+      padding-bottom: 20px;
+    }
+
+    /* Social links in contact */
+    .social-row { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 20px; }
+    .social-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid var(--border);
+      border-radius: 50px;
+      padding: 8px 16px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      transition: all 0.3s;
+      cursor: pointer;
+    }
+    .social-pill:hover {
+      border-color: var(--emerald);
+      background: rgba(16,185,129,0.06);
+      color: var(--emerald);
+    }
+
+    /* Success animation */
+    @keyframes successPop {
+      0%   { transform: scale(0.8); opacity: 0; }
+      60%  { transform: scale(1.05); }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    .form-success {
+      animation: successPop 0.5s cubic-bezier(0.16,1,0.3,1) forwards;
+    }
+  </style>
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="navbar-inner">
+    <a href="index.html" class="navbar-logo"><div class="navbar-logo-icon">♻️</div>Trash<span>2</span>Cash</a>
+    <div class="navbar-links">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="scanner.html">Scanner</a>
+      <a href="dashboard.html">Dashboard</a>
+      <a href="vendor.html">Vendors</a>
+      <a href="contact.html" class="active">Contact</a>
+    </div>
+    <div class="navbar-actions">
+      <a href="scanner.html" class="btn btn-primary" style="padding:10px 22px;font-size:0.88rem;">🚀 Start Scanning</a>
+    </div>
+    <button class="hamburger" aria-label="Toggle menu"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+<div class="mobile-menu">
+  <a href="index.html">🏠 Home</a><a href="about.html">ℹ️ About</a><a href="scanner.html">📱 Scanner</a>
+  <a href="dashboard.html">📊 Dashboard</a><a href="vendor.html">🗺️ Vendors</a><a href="contact.html">✉️ Contact</a>
+</div>
+
+<main>
+
+<!-- HERO -->
+<section class="contact-hero">
+  <div style="position:absolute;inset:0;">
+    <div class="hero-orb hero-orb-1" style="opacity:0.12;"></div>
+    <div class="hero-grid"></div>
+  </div>
+  <div class="container" style="position:relative;z-index:2;text-align:center;">
+    <div class="reveal">
+      <div class="section-tag">✉️ Get In Touch</div>
+      <h1 style="font-size:clamp(2.5rem,6vw,5rem);font-weight:900;letter-spacing:-0.02em;margin-bottom:20px;">
+        We'd Love to <span class="text-gradient">Hear From You</span>
+      </h1>
+      <p style="color:var(--text-2);font-size:1.1rem;max-width:560px;margin:0 auto;line-height:1.7;">
+        Whether you're a user, vendor, investor, or press — our team typically responds within 4 business hours.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT SECTION -->
+<section style="padding-bottom:100px;">
+  <div class="container">
+    <div class="contact-grid">
+
+      <!-- Left: Contact Info -->
+      <div class="reveal-left">
+        <h2 style="font-size:1.5rem;font-weight:800;margin-bottom:8px;">Contact Details</h2>
+        <p style="color:var(--text-3);font-size:0.9rem;margin-bottom:32px;">Reach us through any of these channels.</p>
+
+        <div style="display:flex;flex-direction:column;gap:14px;margin-bottom:40px;">
+          <a href="mailto:hello@trash2cash.in" class="contact-card">
+            <div class="contact-icon" style="background:rgba(16,185,129,0.1);border:1px solid rgba(16,185,129,0.2);">📧</div>
+            <div>
+              <div style="font-weight:700;font-size:0.95rem;margin-bottom:3px;">Email Us</div>
+              <div style="color:var(--text-3);font-size:0.85rem;">hello@trash2cash.in</div>
+              <div style="color:var(--emerald);font-size:0.78rem;margin-top:2px;">Replies within 4 hours</div>
+            </div>
+          </a>
+
+          <a href="tel:+918001234567" class="contact-card">
+            <div class="contact-icon" style="background:rgba(6,182,212,0.1);border:1px solid rgba(6,182,212,0.2);">📞</div>
+            <div>
+              <div style="font-weight:700;font-size:0.95rem;margin-bottom:3px;">Call Us</div>
+              <div style="color:var(--text-3);font-size:0.85rem;">+91 800-123-4567</div>
+              <div style="color:var(--text-3);font-size:0.78rem;margin-top:2px;">Mon–Sat, 9 AM – 7 PM IST</div>
+            </div>
+          </a>
+
+          <div class="contact-card">
+            <div class="contact-icon" style="background:rgba(251,191,36,0.1);border:1px solid rgba(251,191,36,0.2);">💬</div>
+            <div>
+              <div style="font-weight:700;font-size:0.95rem;margin-bottom:3px;">Live Chat</div>
+              <div style="color:var(--text-3);font-size:0.85rem;">Available on web & app</div>
+              <div style="color:var(--emerald);font-size:0.78rem;margin-top:2px;">⬤ Online now</div>
+            </div>
+          </div>
+
+          <div class="contact-card">
+            <div class="contact-icon" style="background:rgba(139,92,246,0.1);border:1px solid rgba(139,92,246,0.2);">🏢</div>
+            <div>
+              <div style="font-weight:700;font-size:0.95rem;margin-bottom:3px;">Headquarters</div>
+              <div style="color:var(--text-3);font-size:0.85rem;">91 Springboard, Koramangala<br/>Bangalore, Karnataka 560034</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Topic chips -->
+        <div style="margin-bottom:28px;">
+          <div style="font-size:0.78rem;color:var(--text-3);font-weight:600;margin-bottom:12px;text-transform:uppercase;letter-spacing:0.06em;">Quick Help</div>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;">
+            <span class="chip chip-green" style="cursor:pointer;" onclick="window.T2C&&T2C.showToast('Opening support docs...','success')">📱 App Support</span>
+            <span class="chip chip-blue" style="cursor:pointer;" onclick="window.T2C&&T2C.showToast('Vendor docs loaded!','success')">🏭 Vendor Queries</span>
+            <span class="chip chip-cyan" style="cursor:pointer;" onclick="window.T2C&&T2C.showToast('Connecting to press team...','success')">📰 Press & Media</span>
+            <span class="chip" style="background:rgba(251,191,36,0.1);color:#fbbf24;border:1px solid rgba(251,191,36,0.25);cursor:pointer;" onclick="window.T2C&&T2C.showToast('Investor deck available!','success')">💼 Investment</span>
+          </div>
+        </div>
+
+        <!-- Social -->
+        <div>
+          <div style="font-size:0.78rem;color:var(--text-3);font-weight:600;margin-bottom:12px;text-transform:uppercase;letter-spacing:0.06em;">Follow Our Journey</div>
+          <div class="social-row">
+            <span class="social-pill">𝕏 @trash2cash</span>
+            <span class="social-pill">📸 Instagram</span>
+            <span class="social-pill">💼 LinkedIn</span>
+            <span class="social-pill">▶️ YouTube</span>
+          </div>
+        </div>
+
+        <!-- Response time badge -->
+        <div style="margin-top:32px;background:rgba(16,185,129,0.06);border:1px solid rgba(16,185,129,0.15);border-radius:12px;padding:16px 20px;display:flex;gap:12px;align-items:center;">
+          <div style="width:10px;height:10px;border-radius:50%;background:var(--emerald);animation:pulseDot 2s ease-in-out infinite;flex-shrink:0;box-shadow:0 0 8px var(--emerald);"></div>
+          <div>
+            <div style="font-size:0.85rem;font-weight:600;">All systems operational</div>
+            <div style="font-size:0.78rem;color:var(--text-3);">Avg response: 2.1 hours today</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Contact Form -->
+      <div class="reveal-right">
+        <div class="glass" style="padding:40px;">
+          <h3 style="font-size:1.3rem;font-weight:800;margin-bottom:8px;">Send Us a Message</h3>
+          <p style="color:var(--text-3);font-size:0.85rem;margin-bottom:28px;">We'll get back to you within 24 hours.</p>
+
+          <form id="contact-form" novalidate>
+            <div style="display:flex;flex-direction:column;gap:20px;">
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label class="form-label" for="cf-firstname">First Name *</label>
+                  <input class="input-field" type="text" id="cf-firstname" placeholder="Priya" required />
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="cf-lastname">Last Name *</label>
+                  <input class="input-field" type="text" id="cf-lastname" placeholder="Sharma" required />
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="cf-email">Email Address *</label>
+                <input class="input-field" type="email" id="cf-email" placeholder="priya@gmail.com" required />
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="cf-phone">Phone Number</label>
+                <input class="input-field" type="tel" id="cf-phone" placeholder="+91 98765 43210" />
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="cf-topic">Topic *</label>
+                <select class="input-field" id="cf-topic" style="cursor:pointer;" required>
+                  <option value="" disabled selected>Select a topic</option>
+                  <option value="support">App / User Support</option>
+                  <option value="vendor">Vendor Registration</option>
+                  <option value="partnership">Business Partnership</option>
+                  <option value="press">Press & Media</option>
+                  <option value="investment">Investment Inquiry</option>
+                  <option value="other">Other</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="cf-message">Message *</label>
+                <textarea class="form-textarea" id="cf-message" placeholder="Tell us how we can help you..." required></textarea>
+              </div>
+
+              <!-- Attachment -->
+              <div class="form-group">
+                <label class="form-label">Attachment (optional)</label>
+                <div style="border:2px dashed var(--border);border-radius:var(--radius-sm);padding:20px;text-align:center;cursor:pointer;transition:border-color 0.3s;" id="drop-zone" onmouseover="this.style.borderColor='rgba(16,185,129,0.4)'" onmouseout="this.style.borderColor='var(--border)'">
+                  <div style="font-size:1.5rem;margin-bottom:8px;">📎</div>
+                  <div style="font-size:0.82rem;color:var(--text-3);">Drop files here or <span style="color:var(--emerald);cursor:pointer;">browse</span></div>
+                  <div style="font-size:0.72rem;color:var(--text-3);margin-top:6px;">Max 5MB · PDF, PNG, JPG</div>
+                </div>
+              </div>
+
+              <!-- Consent -->
+              <div style="display:flex;gap:10px;align-items:flex-start;">
+                <input type="checkbox" id="cf-consent" style="margin-top:3px;accent-color:var(--emerald);cursor:pointer;" />
+                <label for="cf-consent" style="font-size:0.82rem;color:var(--text-3);cursor:pointer;line-height:1.6;">
+                  I agree to Trash2Cash's <a href="#" style="color:var(--emerald);">Privacy Policy</a> and consent to being contacted regarding my inquiry.
+                </label>
+              </div>
+
+              <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center;padding:16px;font-size:1rem;" id="submit-btn">
+                Send Message ✉️
+              </button>
+
+              <p style="text-align:center;font-size:0.78rem;color:var(--text-3);">🔒 Your information is encrypted and never shared.</p>
+            </div>
+          </form>
+
+          <!-- Success State (hidden) -->
+          <div id="form-success" style="display:none;text-align:center;padding:20px;">
+            <div style="font-size:4rem;margin-bottom:16px;">✅</div>
+            <h3 style="font-size:1.3rem;font-weight:800;margin-bottom:8px;color:var(--emerald);">Message Sent!</h3>
+            <p style="color:var(--text-2);line-height:1.6;">Thank you for reaching out. We'll reply to your email within 4 business hours.</p>
+            <button onclick="resetForm()" class="btn btn-ghost" style="margin-top:20px;">Send Another</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="section" style="background:linear-gradient(180deg,var(--bg-base) 0%,rgba(16,185,129,0.02) 50%,var(--bg-base) 100%);">
+  <div class="container">
+    <div style="text-align:center;margin-bottom:64px;" class="reveal">
+      <div class="section-tag">❓ FAQ</div>
+      <h2 class="section-title">Common <span class="text-gradient">Questions</span></h2>
+    </div>
+
+    <div style="max-width:720px;margin:0 auto;" class="reveal">
+      <div class="faq-item">
+        <div class="faq-question" onclick="toggleFaq(this)">
+          <span>How quickly can I get my first pickup after signing up?</span>
+          <div class="faq-arrow">▼</div>
+        </div>
+        <div class="faq-answer">
+          After downloading the app and creating an account, you can scan your first item and request a pickup immediately. Most areas have vendors who accept within 15–30 minutes during peak hours. You'll earn your first money on day one.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-question" onclick="toggleFaq(this)">
+          <span>Which cities is Trash2Cash available in?</span>
+          <div class="faq-arrow">▼</div>
+        </div>
+        <div class="faq-answer">
+          We're currently live in Delhi NCR, Mumbai, Bangalore, Chennai, Hyderabad, Kolkata, Ahmedabad, Pune, Jaipur, Surat, Lucknow, Chandigarh, Coimbatore, Kochi, and Indore. We're expanding to 25 more cities by Q4 2025.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-question" onclick="toggleFaq(this)">
+          <span>How does payment work — when do I get my money?</span>
+          <div class="faq-arrow">▼</div>
+        </div>
+        <div class="faq-answer">
+          Payment is released to your Trash2Cash wallet immediately after the vendor confirms pickup completion. From your wallet, you can withdraw to any UPI ID or bank account insantly — there are zero fees and no minimum withdrawal amount.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-question" onclick="toggleFaq(this)">
+          <span>How accurate is the AI scanner?</span>
+          <div class="faq-arrow">▼</div>
+        </div>
+        <div class="faq-answer">
+          Our TensorFlow model achieves 97% accuracy across 8 waste categories, trained on 500,000+ real waste images. For ambiguous items, you can manually confirm the category. If there's ever a pricing dispute, our support team reviews it within 2 hours.
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-question" onclick="toggleFaq(this)">
+          <span>I want to become a vendor — how do I apply?</span>
+          <div class="faq-arrow">▼</div>
+        </div>
+        <div class="faq-answer">
+          Visit our <a href="vendor.html" style="color:var(--emerald);">Vendor Portal</a> and click "Join as Vendor". You'll complete a 10-minute KYC process, submit your vehicle details and service area. We verify and activate you within 24 hours. The basic plan is completely free.
+        </div>
+      </div>
+
+      <div class="faq-item" style="border-bottom:none;">
+        <div class="faq-question" onclick="toggleFaq(this)">
+          <span>Can I partner with Trash2Cash for a corporate recycling program?</span>
+          <div class="faq-arrow">▼</div>
+        </div>
+        <div class="faq-answer">
+          Absolutely! We have corporate recycling programs for offices, housing societies, and factories. Fill out the contact form above and select "Business Partnership" — our enterprise team will reach out with a custom proposal within 48 hours.
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NEWSLETTER -->
+<section class="section" style="padding-top:0;padding-bottom:120px;">
+  <div class="container">
+    <div class="newsletter-box reveal">
+      <!-- BG glow -->
+      <div style="position:absolute;top:-80px;right:-80px;width:350px;height:350px;border-radius:50%;background:radial-gradient(circle,rgba(16,185,129,0.12),transparent);filter:blur(60px);pointer-events:none;"></div>
+
+      <div class="section-tag" style="margin-bottom:20px;">📬 Newsletter</div>
+      <h2 style="font-size:clamp(1.8rem,4vw,3rem);font-weight:800;letter-spacing:-0.02em;margin-bottom:16px;">
+        Stay Ahead of the<br/><span class="text-gradient">Recycling Revolution</span>
+      </h2>
+      <p style="color:var(--text-2);max-width:480px;margin:0 auto 36px;line-height:1.7;font-size:1rem;">
+        Get weekly insights on recycling trends, new waste categories, market prices, and Trash2Cash product updates.
+      </p>
+
+      <div class="newsletter-form" id="nl-form">
+        <input class="input-field" type="email" id="nl-email" placeholder="Enter your email address" style="border-radius:50px;flex:1;" />
+        <button onclick="subscribeNewsletter()" class="btn btn-primary" id="nl-btn" style="white-space:nowrap;">
+          Subscribe Free →
+        </button>
+      </div>
+
+      <p style="margin-top:16px;font-size:0.78rem;color:var(--text-3);">
+        Join 8,200+ subscribers · No spam · Unsubscribe anytime
+      </p>
+
+      <!-- Social proof avatars -->
+      <div style="display:flex;align-items:center;justify-content:center;gap:8px;margin-top:24px;">
+        <div style="display:flex;">
+          <div style="width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,var(--emerald),var(--cyan));border:2px solid var(--bg-base);display:flex;align-items:center;justify-content:center;font-size:0.9rem;margin-left:-8px;">😊</div>
+          <div style="width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,var(--blue),var(--cyan));border:2px solid var(--bg-base);display:flex;align-items:center;justify-content:center;font-size:0.9rem;margin-left:-8px;">🧑</div>
+          <div style="width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,#f59e0b,#ef4444);border:2px solid var(--bg-base);display:flex;align-items:center;justify-content:center;font-size:0.9rem;margin-left:-8px;">👩</div>
+          <div style="width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,#c084fc,#818cf8);border:2px solid var(--bg-base);display:flex;align-items:center;justify-content:center;font-size:0.9rem;margin-left:-8px;">🧑</div>
+        </div>
+        <span style="font-size:0.82rem;color:var(--text-3);">8,200+ subscribers already</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <div style="display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:48px;" class="footer-grid">
+      <div>
+        <div class="footer-logo"><div style="width:36px;height:36px;background:linear-gradient(135deg,var(--emerald),var(--cyan));border-radius:10px;display:flex;align-items:center;justify-content:center;">♻️</div>Trash<span>2</span>Cash</div>
+        <p class="footer-desc">AI-powered recycling. Real income. Real impact.</p>
+        <div class="social-links" style="margin-top:24px;">
+          <a href="#" class="social-link">𝕏</a><a href="#" class="social-link">📸</a><a href="#" class="social-link">💼</a><a href="#" class="social-link">▶️</a>
+        </div>
+      </div>
+      <div><div class="footer-heading">Product</div><div class="footer-links"><a href="scanner.html">Scanner</a><a href="dashboard.html">Dashboard</a><a href="vendor.html">Vendors</a></div></div>
+      <div><div class="footer-heading">Company</div><div class="footer-links"><a href="about.html">About</a><a href="contact.html">Contact</a><a href="#">Blog</a></div></div>
+      <div><div class="footer-heading">Legal</div><div class="footer-links"><a href="#">Privacy</a><a href="#">Terms</a></div></div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 Trash2Cash Technologies Pvt. Ltd. All rights reserved.</p>
+      <p style="color:var(--emerald);font-size:0.82rem;">🌱 Carbon Neutral</p>
+    </div>
+  </div>
+</footer>
+
+<div id="toast-container" style="position:fixed;top:80px;right:20px;z-index:9999;display:flex;flex-direction:column;gap:8px;pointer-events:none;"></div>
+<script src="js/main.js"></script>
+<script src="js/api.js"></script>
+<script src="js/auth.js"></script>
+<script>
+  /* ── Contact Form Submit ── */
+  document.getElementById('contact-form')?.addEventListener('submit', function(e) {
+    e.preventDefault();
+    const btn = document.getElementById('submit-btn');
+    const name = document.getElementById('cf-firstname').value;
+    const email = document.getElementById('cf-email').value;
+    const consent = document.getElementById('cf-consent').checked;
+
+    if (!name || !email) {
+      window.T2C?.showToast('Please fill in all required fields.', 'error');
+      return;
+    }
+    if (!consent) {
+      window.T2C?.showToast('Please accept the privacy policy to continue.', 'error');
+      return;
+    }
+
+    btn.textContent = 'Sending...';
+    btn.disabled = true;
+
+    setTimeout(() => {
+      document.getElementById('contact-form').style.display = 'none';
+      const success = document.getElementById('form-success');
+      success.style.display = 'block';
+      success.classList.add('form-success');
+    }, 1400);
+  });
+
+  function resetForm() {
+    document.getElementById('contact-form').style.display = 'block';
+    document.getElementById('form-success').style.display = 'none';
+    document.getElementById('contact-form').reset();
+    const btn = document.getElementById('submit-btn');
+    btn.textContent = 'Send Message ✉️';
+    btn.disabled = false;
+  }
+
+  /* ── FAQ Toggle ── */
+  function toggleFaq(el) {
+    const item = el.parentElement;
+    const isOpen = item.classList.contains('open');
+    document.querySelectorAll('.faq-item.open').forEach(i => i.classList.remove('open'));
+    if (!isOpen) item.classList.add('open');
+  }
+
+  /* ── Newsletter Subscribe ── */
+  function subscribeNewsletter() {
+    const email = document.getElementById('nl-email').value;
+    if (!email || !email.includes('@')) {
+      window.T2C?.showToast('Please enter a valid email address.', 'error');
+      return;
+    }
+    const btn = document.getElementById('nl-btn');
+    btn.textContent = 'Subscribing...';
+    btn.disabled = true;
+    setTimeout(() => {
+      btn.textContent = '✓ Subscribed!';
+      document.getElementById('nl-email').value = '';
+      window.T2C?.showToast('🎉 Welcome aboard! Check your inbox for a welcome email.', 'success');
+      setTimeout(() => {
+        btn.textContent = 'Subscribe Free →';
+        btn.disabled = false;
+      }, 3000);
+    }, 1200);
+  }
+</script>
+</body>
+</html>

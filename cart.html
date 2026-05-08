@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>My Cart — Trash2Cash | Review &amp; Request Pickup</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect rx='20' width='100' height='100' fill='%23059669'/><text x='50' y='72' text-anchor='middle' font-size='60'>♻️</text></svg>"/>
+  <link rel="stylesheet" href="css/styles.css"/>
+  <style>
+    body{background:#030b18;}
+    .cart-layout{max-width:1100px;margin:0 auto;padding:120px 24px 80px;display:grid;grid-template-columns:1fr 380px;gap:32px;align-items:start;}
+    @media(max-width:900px){.cart-layout{grid-template-columns:1fr;}}
+    .cart-panel{background:linear-gradient(135deg,rgba(20,30,55,.9),rgba(10,18,40,.95));border:1px solid var(--border);border-radius:20px;overflow:hidden;}
+    .panel-header{padding:20px 24px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;}
+    .panel-header h2{font-size:1rem;font-weight:700;}
+    .cart-item-row{border-bottom:1px solid rgba(255,255,255,.04);transition:background .2s;}
+    .cart-item-row:last-child{border-bottom:none;}
+    .item-icon{width:48px;height:48px;background:rgba(16,185,129,.08);border:1px solid rgba(16,185,129,.15);border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:1.4rem;flex-shrink:0;}
+    .item-remove{background:rgba(239,68,68,.08);border:1px solid rgba(239,68,68,.18);color:#f87171;padding:7px 11px;border-radius:9px;cursor:pointer;font-size:.8rem;transition:background .2s;}
+    .item-remove:hover{background:rgba(239,68,68,.18);}
+    .detail-chip{display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border-radius:6px;font-size:.72rem;background:rgba(255,255,255,.04);border:1px solid var(--border);color:var(--text-3);}
+    .pickup-form-panel{background:linear-gradient(135deg,rgba(20,30,55,.9),rgba(10,18,40,.95));border:1px solid var(--border);border-radius:20px;padding:28px;position:sticky;top:100px;}
+    .form-group{margin-bottom:16px;}
+    .form-label{display:block;font-size:.8rem;font-weight:600;color:var(--text-2);margin-bottom:7px;}
+    .form-input{width:100%;padding:11px 14px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:10px;color:var(--text-1);font-size:.88rem;outline:none;transition:border-color .2s,box-shadow .2s;box-sizing:border-box;font-family:inherit;}
+    .form-input:focus{border-color:var(--emerald);box-shadow:0 0 0 3px rgba(16,185,129,.1);}
+    textarea.form-input{resize:vertical;min-height:80px;}
+    .total-box{background:rgba(16,185,129,.08);border:1px solid rgba(16,185,129,.2);border-radius:14px;padding:18px 20px;margin-bottom:20px;}
+    .submit-pickup-btn{width:100%;padding:14px;border:none;border-radius:12px;cursor:pointer;font-size:.95rem;font-weight:700;background:linear-gradient(135deg,var(--emerald),var(--cyan));color:#fff;transition:opacity .2s,transform .15s;font-family:inherit;}
+    .submit-pickup-btn:hover{opacity:.9;transform:translateY(-1px);}
+    .submit-pickup-btn:disabled{opacity:.6;cursor:not-allowed;transform:none;}
+    .weight-badge{display:inline-flex;align-items:center;gap:5px;padding:4px 12px;border-radius:50px;font-size:.78rem;font-weight:700;background:rgba(6,182,212,.1);border:1px solid rgba(6,182,212,.2);color:var(--cyan);}
+  </style>
+</head>
+<body>
+<nav class="navbar scrolled">
+  <div class="navbar-inner">
+    <a href="index.html" class="navbar-logo"><div class="navbar-logo-icon">♻️</div>Trash<span>2</span>Cash</a>
+    <div class="navbar-links">
+      <a href="index.html">Home</a><a href="scanner.html">Scanner</a>
+      <a href="dashboard.html">Dashboard</a><a href="cart.html" class="active">Cart</a>
+    </div>
+    <div class="navbar-actions" id="nav-actions"></div>
+    <button class="hamburger"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+<div class="mobile-menu">
+  <a href="index.html">🏠 Home</a><a href="scanner.html">📱 Scanner</a>
+  <a href="dashboard.html">📊 Dashboard</a><a href="cart.html">🛒 Cart</a>
+</div>
+<div id="toast-container" style="position:fixed;top:80px;right:20px;z-index:9999;display:flex;flex-direction:column;gap:8px;pointer-events:none;"></div>
+
+<div class="cart-layout">
+  <!-- Left: cart items -->
+  <div>
+    <div style="margin-bottom:24px;">
+      <div class="section-tag">🛒 Your Cart</div>
+      <h1 style="font-size:1.8rem;font-weight:800;margin:8px 0 6px;">Scanned Items</h1>
+      <p style="color:var(--text-3);font-size:.9rem;">Review your recyclables, then request a pickup to earn cash.</p>
+    </div>
+
+    <div class="cart-panel">
+      <div class="panel-header">
+        <h2>Items <span id="item-count-badge" style="background:rgba(16,185,129,.15);color:var(--emerald);padding:2px 10px;border-radius:50px;font-size:.78rem;margin-left:8px;">0</span></h2>
+        <button onclick="handleClearCart()" style="background:rgba(239,68,68,.08);border:1px solid rgba(239,68,68,.2);color:#f87171;padding:6px 14px;border-radius:8px;cursor:pointer;font-size:.8rem;">🗑 Clear All</button>
+      </div>
+      <div id="cart-items-container">
+        <div class="cart-empty">
+          <div style="font-size:3rem;margin-bottom:16px;">🛒</div>
+          <div style="font-size:1rem;margin-bottom:8px;">Cart is empty</div>
+          <a href="scanner.html" class="btn btn-primary" style="margin-top:12px;display:inline-block;font-size:.85rem;">📱 Scan Items</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Right: pickup form -->
+  <div class="pickup-form-panel">
+    <h2 style="font-size:1rem;font-weight:700;margin-bottom:20px;">📦 Request Pickup</h2>
+
+    <div class="total-box">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:4px;">
+        <div style="font-size:.75rem;color:var(--text-3);">ESTIMATED EARNINGS</div>
+        <div class="weight-badge" id="weight-badge" style="display:none;">⚖️ <span id="cart-weight">0</span> kg</div>
+      </div>
+      <div style="font-family:'Outfit',sans-serif;font-size:2.2rem;font-weight:900;color:var(--emerald-l);">
+        ₹<span id="cart-total">0</span>
+      </div>
+      <div style="font-size:.78rem;color:var(--text-3);margin-top:4px;" id="cart-item-label">0 items in cart</div>
+    </div>
+
+    <form id="pickup-form" onsubmit="handlePickupRequest(event)">
+      <div class="form-group">
+        <label class="form-label">Pickup Address *</label>
+        <textarea class="form-input" id="pickup-address" placeholder="Enter your full address…" required rows="2"></textarea>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Landmark</label>
+        <input class="form-input" type="text" id="pickup-landmark" placeholder="e.g. Near HDFC Bank"/>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+        <div class="form-group">
+          <label class="form-label">Pickup Date *</label>
+          <input class="form-input" type="date" id="pickup-date" required/>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Pickup Time *</label>
+          <input class="form-input" type="time" id="pickup-time" value="09:00" required/>
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Notes (optional)</label>
+        <input class="form-input" type="text" id="pickup-notes" placeholder="e.g. Ring the bell…"/>
+      </div>
+      <button class="submit-pickup-btn" id="pickup-btn" type="submit">
+        🚛 Request Pickup — Earn ₹<span id="btn-total">0</span>
+      </button>
+    </form>
+
+    <div style="margin-top:20px;padding:16px;background:rgba(255,255,255,.03);border-radius:12px;font-size:.78rem;color:var(--text-3);">
+      💡 Your wallet is credited automatically once the vendor completes the pickup.
+    </div>
+  </div>
+</div>
+
+<footer class="footer" style="margin-top:40px;">
+  <div class="container">
+    <div class="footer-bottom"><p>© 2025 Trash2Cash Technologies Pvt. Ltd.</p><p style="color:var(--emerald);font-size:.82rem;">🌱 Carbon Neutral</p></div>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+<script src="js/api.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/cart-manager.js"></script>
+<script>
+  'use strict';
+  if (!window.Auth?.isLoggedIn()) { window.location.href = 'login.html?next=cart.html'; }
+
+  // Set min pickup date to tomorrow
+  const dateEl = document.getElementById('pickup-date');
+  if (dateEl) {
+    const tom = new Date(); tom.setDate(tom.getDate()+1);
+    dateEl.min = tom.toISOString().split('T')[0];
+    dateEl.value = tom.toISOString().split('T')[0];
+  }
+
+  const EMOJI = {Plastic:'🍶',Glass:'🍾',Paper:'📰',Cardboard:'📦',Metal:'🥫','E-Waste':'💻','Battery Waste':'🔋'};
+  const COLOR_RGB = {Plastic:'16,185,129',Glass:'96,165,250',Paper:'163,230,53',Cardboard:'251,191,36',Metal:'6,182,212','E-Waste':'192,132,252','Battery Waste':'248,113,113'};
+
+  async function loadCart() {
+    const data = await CartManager.fetchCart();
+    renderCart(data);
+  }
+
+  function renderCart(data) {
+    const container = document.getElementById('cart-items-container');
+    document.getElementById('item-count-badge').textContent = data.count;
+    document.getElementById('cart-total').textContent = (data.total||0).toFixed(2);
+    document.getElementById('btn-total').textContent   = (data.total||0).toFixed(2);
+    document.getElementById('cart-item-label').textContent = `${data.count} item${data.count!==1?'s':''} in cart`;
+    const wb = document.getElementById('weight-badge');
+    const wt = data.total_weight || 0;
+    if (wb) { wb.style.display = wt>0 ? 'inline-flex' : 'none'; }
+    const cwEl = document.getElementById('cart-weight');
+    if (cwEl) cwEl.textContent = wt.toFixed(2);
+
+    if (!data.items || !data.items.length) {
+      container.innerHTML = '<div style="text-align:center;padding:60px 20px;color:var(--text-3);"><div style="font-size:3rem;margin-bottom:16px;">🛒</div><div style="font-size:1rem;margin-bottom:14px;">Cart is empty</div><a href="scanner.html" class="btn btn-primary" style="display:inline-block;font-size:.85rem;">📱 Scan Items</a></div>';
+      return;
+    }
+
+    container.innerHTML = data.items.map(item => {
+      const rgb   = COLOR_RGB[item.category] || '16,185,129';
+      const price = (item.total_price || item.price || 0).toFixed(2);
+      const chips = [
+        (item.weight>0)      ? `⚖️ ${parseFloat(item.weight).toFixed(2)} kg` : '',
+        (item.quantity>1)    ? `📦 ×${item.quantity}` : '',
+        item.pickup_date     ? `📅 ${item.pickup_date}` : '',
+        item.pickup_time     ? `⏰ ${item.pickup_time}` : '',
+      ].filter(Boolean);
+      return `
+        <div class="cart-item-row" id="ci-${item.id}">
+          <div style="display:flex;align-items:center;gap:14px;padding:14px 20px 8px;">
+            <div class="item-icon">${EMOJI[item.category]||'♻️'}</div>
+            <div style="flex:1;min-width:0;">
+              <div style="font-weight:700;font-size:.92rem;">${item.item_name}</div>
+              <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:3px;">
+                <span style="font-size:.7rem;font-weight:700;padding:2px 9px;border-radius:50px;background:rgba(${rgb},.12);color:rgb(${rgb});border:1px solid rgba(${rgb},.25);">${EMOJI[item.category]||'♻️'} ${item.category}</span>
+                ${item.recyclable ? '<span style="font-size:.7rem;color:var(--emerald);">✅ Recyclable</span>' : ''}
+              </div>
+            </div>
+            <div style="text-align:right;flex-shrink:0;">
+              <div style="font-size:1.1rem;font-weight:900;color:var(--emerald);">₹${price}</div>
+              ${item.price_per_kg>0 ? `<div style="font-size:.68rem;color:var(--text-3);">₹${item.price_per_kg}/kg</div>` : ''}
+            </div>
+            <button class="item-remove" onclick="removeItem(${item.id})">✕</button>
+          </div>
+          ${chips.length ? `<div style="display:flex;flex-wrap:wrap;gap:5px;padding:0 20px 10px;margin-left:62px;">${chips.map(c=>`<span class="detail-chip">${c}</span>`).join('')}</div>` : ''}
+          ${item.address ? `<div style="padding:0 20px 10px;margin-left:62px;"><span class="detail-chip">📍 ${item.address.substring(0,55)}${item.address.length>55?'…':''}</span></div>` : ''}
+        </div>`;
+    }).join('');
+  }
+
+  async function removeItem(id) {
+    const data = await CartManager.removeItem(id);
+    renderCart(data);
+    window.T2C?.showToast('Item removed from cart', 'success');
+  }
+
+  async function handleClearCart() {
+    if (!confirm('Clear all items from cart?')) return;
+    await CartManager.clearCart();
+    renderCart({items:[],total:0,total_weight:0,count:0});
+    window.T2C?.showToast('Cart cleared', 'success');
+  }
+
+  async function handlePickupRequest(e) {
+    e.preventDefault();
+    const data = CartManager.data;
+    if (!data.count) { window.T2C?.showToast('Add items to cart first!', 'error'); return; }
+    const btn = document.getElementById('pickup-btn');
+    btn.disabled = true; btn.textContent = '⏳ Scheduling pickup…';
+    try {
+      const result = await window.T2C_API.post('/pickup', {
+        address:     document.getElementById('pickup-address').value,
+        landmark:    document.getElementById('pickup-landmark').value,
+        pickup_date: document.getElementById('pickup-date').value,
+        pickup_time: document.getElementById('pickup-time').value,
+        notes:       document.getElementById('pickup-notes').value,
+      });
+      window.T2C?.showToast(result.message || '✅ Pickup scheduled!', 'success');
+      renderCart({items:[],total:0,total_weight:0,count:0});
+      CartManager.updateCartBadge();
+      btn.textContent = '✅ Pickup Requested!';
+      setTimeout(() => window.location.href = 'dashboard.html', 1800);
+    } catch(err) {
+      window.T2C?.showToast(err.message, 'error');
+      btn.disabled=false; btn.textContent=`🚛 Request Pickup — Earn ₹${(data.total||0).toFixed(2)}`;
+    }
+  }
+
+  window.addEventListener('cart:updated', loadCart);
+  loadCart();
+</script>
+</body>
+</html>

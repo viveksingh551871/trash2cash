@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Vendor Dashboard — Trash2Cash | Manage Pickups</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect rx='20' width='100' height='100' fill='%23059669'/><text x='50' y='72' text-anchor='middle' font-size='60'>♻️</text></svg>"/>
+  <link rel="stylesheet" href="css/styles.css"/>
+  <style>
+    body{background:#030b18;}
+    .vendor-layout{display:grid;grid-template-columns:260px 1fr;min-height:100vh;padding-top:72px;}
+    .vendor-sidebar{position:fixed;top:72px;left:0;bottom:0;width:260px;background:rgba(5,12,28,.95);border-right:1px solid var(--border);padding:24px 16px;display:flex;flex-direction:column;gap:4px;overflow-y:auto;z-index:100;}
+    .vendor-content{margin-left:260px;padding:32px;min-height:calc(100vh - 72px);}
+    @media(max-width:900px){.vendor-sidebar{display:none;}.vendor-content{margin-left:0;padding:20px 16px;}}
+    .sidebar-item{display:flex;align-items:center;gap:12px;padding:11px 14px;border-radius:10px;font-size:.88rem;font-weight:500;color:var(--text-2);cursor:pointer;transition:all .2s;text-decoration:none;}
+    .sidebar-item:hover{background:rgba(255,255,255,.05);color:var(--text-1);}
+    .sidebar-item.active{background:rgba(6,182,212,.1);color:var(--cyan);border:1px solid rgba(6,182,212,.2);}
+    .sidebar-label{font-size:.68rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--text-3);padding:14px 12px 8px;}
+    .pickup-card{background:linear-gradient(135deg,rgba(20,30,55,.9),rgba(10,18,40,.95));border:1px solid var(--border);border-radius:18px;padding:24px;margin-bottom:16px;transition:border-color .2s;}
+    .pickup-card:hover{border-color:rgba(16,185,129,.2);}
+    .status-pill{display:inline-flex;align-items:center;gap:6px;padding:4px 12px;border-radius:50px;font-size:.75rem;font-weight:700;}
+    .status-pending{background:rgba(251,191,36,.1);color:#fbbf24;border:1px solid rgba(251,191,36,.25);}
+    .status-accepted{background:rgba(6,182,212,.1);color:var(--cyan);border:1px solid rgba(6,182,212,.25);}
+    .status-completed{background:rgba(16,185,129,.1);color:var(--emerald);border:1px solid rgba(16,185,129,.25);}
+    .status-rejected{background:rgba(239,68,68,.1);color:#f87171;border:1px solid rgba(239,68,68,.25);}
+    .action-btn{padding:8px 16px;border-radius:8px;font-size:.82rem;font-weight:700;cursor:pointer;border:none;font-family:inherit;transition:all .2s;}
+    .btn-accept{background:rgba(16,185,129,.15);border:1px solid rgba(16,185,129,.3);color:var(--emerald);}
+    .btn-accept:hover{background:rgba(16,185,129,.25);}
+    .btn-complete{background:linear-gradient(135deg,var(--emerald),var(--cyan));color:#fff;}
+    .btn-reject{background:rgba(239,68,68,.1);border:1px solid rgba(239,68,68,.25);color:#f87171;}
+    .btn-reject:hover{background:rgba(239,68,68,.2);}
+    .kpi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-bottom:28px;}
+    @media(max-width:700px){.kpi-grid{grid-template-columns:1fr;}}
+    .kpi-card{background:linear-gradient(135deg,rgba(20,30,55,.9),rgba(10,18,40,.95));border:1px solid var(--border);border-radius:18px;padding:22px;position:relative;overflow:hidden;}
+    .kpi-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;}
+    .kpi-cyan::before{background:linear-gradient(90deg,var(--cyan),#67e8f9);}
+    .kpi-green::before{background:linear-gradient(90deg,var(--emerald),var(--emerald-l));}
+    .kpi-yellow::before{background:linear-gradient(90deg,#f59e0b,#fbbf24);}
+    /* Auth wall */
+    .auth-wall{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:60vh;text-align:center;padding:40px;}
+    .filter-tabs{display:flex;gap:8px;margin-bottom:24px;flex-wrap:wrap;}
+    .filter-tab{padding:7px 16px;border-radius:8px;font-size:.82rem;font-weight:600;cursor:pointer;border:1px solid var(--border);background:transparent;color:var(--text-3);font-family:inherit;transition:all .2s;}
+    .filter-tab.active{background:rgba(6,182,212,.1);color:var(--cyan);border-color:rgba(6,182,212,.3);}
+  </style>
+</head>
+<body>
+
+<nav class="navbar scrolled">
+  <div class="navbar-inner">
+    <a href="index.html" class="navbar-logo"><div class="navbar-logo-icon">♻️</div>Trash<span>2</span>Cash</a>
+    <div class="navbar-links">
+      <a href="index.html">Home</a><a href="scanner.html">Scanner</a>
+      <a href="dashboard.html">User Dashboard</a><a href="vendor.html" class="active">Vendor</a>
+    </div>
+    <div class="navbar-actions" id="nav-actions"></div>
+    <button class="hamburger"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+<div class="mobile-menu">
+  <a href="index.html">🏠 Home</a><a href="vendor.html">🚛 Vendor Dashboard</a>
+</div>
+<div id="toast-container" style="position:fixed;top:80px;right:20px;z-index:9999;display:flex;flex-direction:column;gap:8px;pointer-events:none;"></div>
+
+<!-- Auth wall (shown when not logged in as vendor) -->
+<div id="auth-wall" class="auth-wall" style="display:none;">
+  <div style="font-size:4rem;margin-bottom:20px;">🚛</div>
+  <h1 style="font-size:1.8rem;font-weight:800;margin-bottom:12px;">Vendor Portal</h1>
+  <p style="color:var(--text-2);max-width:400px;margin-bottom:32px;">Login as a vendor partner to manage pickup requests, accept jobs, and track your activity.</p>
+  <a href="login.html?mode=vendor" class="btn btn-primary" style="font-size:1rem;padding:14px 32px;">🚛 Vendor Login →</a>
+  <div style="margin-top:24px;padding:16px 24px;background:rgba(6,182,212,.06);border:1px solid rgba(6,182,212,.15);border-radius:12px;font-size:.82rem;color:var(--text-3);">
+    Demo: <strong style="color:var(--cyan);">greencycle@vendor.com</strong> / <strong style="color:var(--cyan);">vendor123</strong>
+  </div>
+</div>
+
+<!-- Main vendor dashboard (shown when authenticated) -->
+<div id="vendor-dashboard" style="display:none;">
+  <div class="vendor-layout">
+
+    <!-- Sidebar -->
+    <aside class="vendor-sidebar">
+      <div style="background:rgba(6,182,212,.06);border:1px solid rgba(6,182,212,.15);border-radius:14px;padding:14px;margin-bottom:16px;">
+        <div style="font-size:.72rem;color:var(--text-3);margin-bottom:4px;">Logged in as</div>
+        <div id="vendor-name-sb" style="font-weight:700;font-size:.95rem;color:var(--text-1);">Loading…</div>
+        <div id="vendor-biz-sb" style="font-size:.75rem;color:var(--cyan);margin-top:2px;">—</div>
+      </div>
+      <div class="sidebar-label">Pickups</div>
+      <a href="#" class="sidebar-item active" onclick="filterPickups('all')"><span>📦</span> All Pickups <span id="sb-all-count" style="margin-left:auto;background:var(--cyan);color:#000;font-size:.68rem;font-weight:700;padding:2px 7px;border-radius:50px;"></span></a>
+      <a href="#" class="sidebar-item" onclick="filterPickups('pending')"><span>⏳</span> Pending <span id="sb-pending-count" style="margin-left:auto;background:#fbbf24;color:#000;font-size:.68rem;font-weight:700;padding:2px 7px;border-radius:50px;"></span></a>
+      <a href="#" class="sidebar-item" onclick="filterPickups('accepted')"><span>✅</span> Accepted</a>
+      <a href="#" class="sidebar-item" onclick="filterPickups('completed')"><span>🏆</span> Completed</a>
+      <div class="sidebar-label">Account</div>
+      <a href="#" class="sidebar-item" onclick="handleLogout()"><span>🚪</span> Logout</a>
+    </aside>
+
+    <!-- Content -->
+    <main class="vendor-content">
+
+      <!-- Welcome -->
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:28px;flex-wrap:wrap;gap:16px;">
+        <div>
+          <h1 id="vendor-greeting" style="font-size:1.6rem;font-weight:800;margin-bottom:4px;">Vendor Dashboard 🚛</h1>
+          <p style="color:var(--text-3);font-size:.88rem;" id="vendor-subtitle">Manage your pickup requests</p>
+        </div>
+        <button onclick="loadPickups()" style="background:rgba(16,185,129,.1);border:1px solid rgba(16,185,129,.2);color:var(--emerald);padding:9px 18px;border-radius:10px;cursor:pointer;font-size:.85rem;font-weight:600;font-family:inherit;">
+          🔄 Refresh
+        </button>
+      </div>
+
+      <!-- KPI Row -->
+      <div class="kpi-grid" id="kpi-row" style="grid-template-columns:repeat(4,1fr);">
+        <div class="kpi-card kpi-cyan">
+          <div style="font-size:.72rem;color:var(--text-3);margin-bottom:8px;text-transform:uppercase;letter-spacing:.06em;">Pending</div>
+          <div id="kpi-pending" style="font-size:2rem;font-weight:900;font-family:'Outfit',sans-serif;color:var(--cyan);">—</div>
+          <div style="font-size:.78rem;color:var(--text-3);margin-top:4px;">Jobs awaiting acceptance</div>
+        </div>
+        <div class="kpi-card kpi-green">
+          <div style="font-size:.72rem;color:var(--text-3);margin-bottom:8px;text-transform:uppercase;letter-spacing:.06em;">Completed</div>
+          <div id="kpi-completed" style="font-size:2rem;font-weight:900;font-family:'Outfit',sans-serif;color:var(--emerald);">—</div>
+          <div style="font-size:.78rem;color:var(--text-3);margin-top:4px;">Pickups finished</div>
+        </div>
+        <div class="kpi-card kpi-yellow">
+          <div style="font-size:.72rem;color:var(--text-3);margin-bottom:8px;text-transform:uppercase;letter-spacing:.06em;">Earnings</div>
+          <div id="kpi-revenue" style="font-size:2rem;font-weight:900;font-family:'Outfit',sans-serif;color:#fbbf24;">₹—</div>
+          <div style="font-size:.78rem;color:var(--text-3);margin-top:4px;">From completed pickups</div>
+        </div>
+        <div class="kpi-card" style="border-color:rgba(192,132,252,.2);">
+          <div style="position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,#c084fc,#818cf8);"></div>
+          <div style="font-size:.72rem;color:var(--text-3);margin-bottom:8px;text-transform:uppercase;letter-spacing:.06em;">Pending Weight</div>
+          <div id="kpi-weight" style="font-size:2rem;font-weight:900;font-family:'Outfit',sans-serif;color:#c084fc;">— kg</div>
+          <div style="font-size:.78rem;color:var(--text-3);margin-top:4px;">Total unserviced waste</div>
+        </div>
+      </div>
+
+      <!-- Filter tabs -->
+      <div class="filter-tabs">
+        <button class="filter-tab active" id="ft-all"       onclick="filterPickups('all')">All</button>
+        <button class="filter-tab"        id="ft-pending"   onclick="filterPickups('pending')">⏳ Pending</button>
+        <button class="filter-tab"        id="ft-accepted"  onclick="filterPickups('accepted')">✅ Accepted</button>
+        <button class="filter-tab"        id="ft-in_progress" onclick="filterPickups('in_progress')">🚛 In Progress</button>
+        <button class="filter-tab"        id="ft-completed" onclick="filterPickups('completed')">🏆 Completed</button>
+      </div>
+
+      <!-- Pickup cards -->
+      <div id="pickups-container">
+        <div style="text-align:center;padding:60px;color:var(--text-3);">
+          <div style="font-size:2rem;margin-bottom:12px;">⏳</div>Loading pickups…
+        </div>
+      </div>
+
+    </main>
+  </div>
+</div>
+
+<script src="js/main.js"></script>
+<script src="js/api.js"></script>
+<script src="js/auth.js"></script>
+<script>
+'use strict';
+
+let _allPickups = [];
+let _activeFilter = 'all';
+
+// ── Boot ──────────────────────────────────────────────────────────────────
+document.addEventListener('DOMContentLoaded', () => {
+  if (window.Auth?.isVendor()) {
+    showDashboard();
+  } else {
+    document.getElementById('auth-wall').style.display = 'flex';
+  }
+});
+
+function showDashboard() {
+  document.getElementById('auth-wall').style.display = 'none';
+  document.getElementById('vendor-dashboard').style.display = 'block';
+  const vendor = window.Auth.getVendor();
+  if (vendor) {
+    document.getElementById('vendor-name-sb').textContent = vendor.name;
+    document.getElementById('vendor-biz-sb').textContent  = vendor.business_name;
+    document.getElementById('vendor-greeting').textContent = `Welcome, ${vendor.name.split(' ')[0]}! 🚛`;
+    document.getElementById('vendor-subtitle').textContent = vendor.business_name + ' · Vendor Dashboard';
+  }
+  loadPickups();
+}
+
+// ── Load Pickups ───────────────────────────────────────────────────────────
+async function loadPickups() {
+  document.getElementById('pickups-container').innerHTML =
+    '<div style="text-align:center;padding:60px;color:var(--text-3);"><div style="font-size:2rem;margin-bottom:12px;">⏳</div>Loading pickups…</div>';
+  try {
+    const data = await window.T2C_API._request('GET', '/vendor/pickups', null, false);
+    _allPickups = data.pickups || [];
+    updateKPIs();
+    renderPickups(_activeFilter);
+  } catch(err) {
+    document.getElementById('pickups-container').innerHTML =
+      `<div style="text-align:center;padding:60px;color:#f87171;">❌ ${err.message}</div>`;
+  }
+}
+
+// ── KPIs ───────────────────────────────────────────────────────────────────
+function updateKPIs() {
+  const pending   = _allPickups.filter(p => p.status === 'pending').length;
+  const completed = _allPickups.filter(p => p.status === 'completed').length;
+  const revenue   = _allPickups.filter(p => p.status === 'completed').reduce((s,p) => s + (p.total_amount||0), 0);
+  const pendWt    = _allPickups.filter(p => ['pending','accepted','in_progress'].includes(p.status))
+                               .reduce((s,p) => s + (p.total_weight||0), 0);
+  document.getElementById('kpi-pending').textContent   = pending;
+  document.getElementById('kpi-completed').textContent = completed;
+  document.getElementById('kpi-revenue').textContent   = '₹' + revenue.toFixed(2);
+  document.getElementById('kpi-weight').textContent    = pendWt.toFixed(1) + ' kg';
+  document.getElementById('sb-all-count').textContent     = _allPickups.length;
+  document.getElementById('sb-pending-count').textContent = pending;
+}
+
+// ── Filter & Render ────────────────────────────────────────────────────────
+function filterPickups(status) {
+  _activeFilter = status;
+  document.querySelectorAll('.filter-tab').forEach(b => b.classList.remove('active'));
+  const tab = document.getElementById(`ft-${status}`);
+  if (tab) tab.classList.add('active');
+  document.querySelectorAll('.sidebar-item').forEach(b => b.classList.remove('active'));
+  renderPickups(status);
+}
+
+function renderPickups(filter) {
+  const list = filter === 'all' ? _allPickups : _allPickups.filter(p => p.status === filter);
+  const container = document.getElementById('pickups-container');
+
+  if (!list.length) {
+    container.innerHTML = `
+      <div style="text-align:center;padding:60px 20px;color:var(--text-3);">
+        <div style="font-size:3rem;margin-bottom:16px;">📭</div>
+        <div>No pickups found for this filter.</div>
+      </div>`;
+    return;
+  }
+
+  container.innerHTML = list.map(p => {
+    const statusClass = `status-${p.status}`;
+    const statusLabel = {pending:'⏳ Pending',accepted:'✅ Accepted',in_progress:'🚛 In Progress',completed:'🏆 Completed',rejected:'❌ Rejected'}[p.status] || p.status;
+    const date  = new Date(p.created_at).toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'});
+    const pDate = p.pickup_date || (p.scheduled_at ? p.scheduled_at.split('T')[0] : '—');
+    const pTime = p.pickup_time || (p.scheduled_at ? p.scheduled_at.split('T')[1]?.slice(0,5) : '—');
+    const weight = (p.total_weight || 0).toFixed(1);
+    const priorityColor = {high:'#f87171',normal:'var(--cyan)',low:'var(--text-3)'}[p.priority||'normal'];
+    const priorityLabel = {high:'🔴 High Priority',normal:'🟡 Normal',low:'🟢 Low'}[p.priority||'normal'];
+
+    const actions = p.status === 'pending' ? `
+      <button class="action-btn btn-accept"   onclick="updatePickup(${p.id},'accepted')">✅ Accept</button>
+      <button class="action-btn btn-reject"   onclick="updatePickup(${p.id},'rejected')">❌ Reject</button>` :
+    p.status === 'accepted' ? `
+      <button class="action-btn" style="background:rgba(59,130,246,.15);border:1px solid rgba(59,130,246,.3);color:#60a5fa;" onclick="updatePickup(${p.id},'in_progress')">🚛 Start Pickup</button>` :
+    p.status === 'in_progress' ? `
+      <button class="action-btn btn-complete" onclick="updatePickup(${p.id},'completed')">🏆 Mark Complete</button>` : '';
+
+    return `
+      <div class="pickup-card" id="pickup-${p.id}">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:12px;margin-bottom:14px;">
+          <div>
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:4px;">
+              <div style="font-weight:700;font-size:1rem;">Pickup #${p.id}</div>
+              <span class="status-pill ${statusClass}">${statusLabel}</span>
+              <span style="font-size:.72rem;font-weight:700;color:${priorityColor};">${priorityLabel}</span>
+            </div>
+            <div style="font-size:.8rem;color:var(--text-3);">Requested ${date}</div>
+          </div>
+          <div style="text-align:right;">
+            <div style="font-family:'Outfit',sans-serif;font-size:1.5rem;font-weight:900;color:var(--emerald);">₹${(p.total_amount||0).toFixed(2)}</div>
+            <div style="font-size:.75rem;color:var(--text-3);">${p.items_count||0} item${p.items_count!==1?'s':''}</div>
+          </div>
+        </div>
+
+        <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-bottom:14px;">
+          <div style="background:rgba(255,255,255,.03);border-radius:10px;padding:11px;">
+            <div style="font-size:.65rem;color:var(--text-3);margin-bottom:3px;text-transform:uppercase;letter-spacing:.06em;">User</div>
+            <div style="font-size:.88rem;font-weight:600;">${p.user_name||'—'}</div>
+            <div style="font-size:.72rem;color:var(--text-3);">${p.user_email||''}</div>
+          </div>
+          <div style="background:rgba(255,255,255,.03);border-radius:10px;padding:11px;">
+            <div style="font-size:.65rem;color:var(--text-3);margin-bottom:3px;text-transform:uppercase;letter-spacing:.06em;">Schedule</div>
+            <div style="font-size:.88rem;font-weight:700;color:var(--cyan);">📅 ${pDate}</div>
+            <div style="font-size:.78rem;color:var(--text-3);">⏰ ${pTime}</div>
+          </div>
+          <div style="background:rgba(192,132,252,.06);border:1px solid rgba(192,132,252,.15);border-radius:10px;padding:11px;">
+            <div style="font-size:.65rem;color:var(--text-3);margin-bottom:3px;text-transform:uppercase;letter-spacing:.06em;">Total Weight</div>
+            <div style="font-size:1.3rem;font-weight:900;font-family:'Outfit',sans-serif;color:#c084fc;">⚖️ ${weight} kg</div>
+          </div>
+        </div>
+
+        <div style="background:rgba(255,255,255,.03);border-radius:10px;padding:12px;margin-bottom:${actions?'14':'0'}px;">
+          <div style="font-size:.65rem;color:var(--text-3);margin-bottom:4px;text-transform:uppercase;letter-spacing:.06em;">Pickup Address</div>
+          <div style="font-size:.88rem;">📍 ${p.address}</div>
+          ${p.landmark ? `<div style="font-size:.78rem;color:var(--cyan);margin-top:3px;">🏛️ ${p.landmark}</div>` : ''}
+          ${p.notes ? `<div style="font-size:.75rem;color:var(--text-3);margin-top:4px;">💬 ${p.notes}</div>` : ''}
+        </div>
+
+        ${actions ? `<div style="display:flex;gap:10px;flex-wrap:wrap;">${actions}</div>` : ''}
+      </div>`;
+  }).join('');
+}
+
+// ── Update pickup status ───────────────────────────────────────────────────
+async function updatePickup(id, status) {
+  try {
+    const data = await window.T2C_API._request('PATCH', `/vendor/pickups/${id}`, {status}, false);
+    window.T2C?.showToast(data.message, 'success');
+    await loadPickups();
+  } catch(err) {
+    window.T2C?.showToast(err.message, 'error');
+  }
+}
+
+function handleLogout() {
+  localStorage.removeItem('t2c_vendor_token');
+  localStorage.removeItem('t2c_vendor');
+  window.location.href = 'login.html?mode=vendor';
+}
+</script>
+</body>
+</html>
